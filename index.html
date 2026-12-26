@@ -684,7 +684,7 @@ const HEROES=[
 const G={hero:0,mode:'menu',lv:0,score:[0,0],t:0,q:1,bout:0,first:0,off:0,hand:[[],[]],pick:[[],[]],peek:0,streak:[0,0],hot:false,scene:null,demo:true,dry:0};
 const me=P[0],op=P[1],foe=()=>G.pv||FOES[G.lv],LAB=['첫 번째','두 번째','세 번째'],atk=i=>(G.first+i)%2; // atk=공격하는 쪽(0=나)
 const hero=()=>HEROES[G.hero];
-const SPD=[1.15,1.5,1.8,2.1],QN=[1,.9,.8,.7],EZ=[.1],HP0=12,FHP=[13,15,17,19];FHP.forEach((g,i)=>FOES[i].goal=g);['SG','PF','PG','SF'].forEach((p,i)=>FOES[i].ps=p);['신우진','마철웅','차도현','백이현'].forEach((n,i)=>FOES[i].n=n);FOES[0].tip='첫 상대로 딱 좋아요.';FOES[1].tip='이제 조금 어려워져요.';FOES[3].tip='마지막 상대예요. 방심하지 마세요!';FOES[2].tip='꽤 까다로운 상대예요.';
+const SPD=[1.15,1.5,1.8,2.1],QN=[1,.9,.8,.7],EZ=[.1],HP0=12,FHP=[13,15,16,17];FHP.forEach((g,i)=>FOES[i].goal=g);['SG','PF','PG','SF'].forEach((p,i)=>FOES[i].ps=p);['신우진','마철웅','차도현','백이현'].forEach((n,i)=>FOES[i].n=n);FOES[0].tip='첫 상대로 딱 좋아요.';FOES[1].tip='이제 조금 어려워져요.';FOES[3].tip='마지막 상대예요. 방심하지 마세요!';FOES[2].tip='꽤 까다로운 상대예요.';
 function dress(){const f=foe(),h=hero();wear(op.o,{...f,...(uC.value&&f.tc?{c:'#ffffff',c2:'#16151c'}:{}),bn:f.n});op.sc=f.sc;wear(me.o,{...h,bn:myName()});me.sc=h.sc;set('nm',f.n);set('mn',myName())}
 /* 카드 {t:종류, s:별} / {t:'J'} = 대박 */
 /* 승부: 상극 → 같은 종류면 별. 대박(w)은 무엇이든 이긴다 */
@@ -882,12 +882,14 @@ const hq=new THREE.Quaternion(),hi=RQ[bi('Head')].clone().invert(),vUp=new THREE
 const eyeCam=new THREE.PerspectiveCamera(24,3,.05,60);
 const set=(i,v)=>{const e=$(i);if(e.textContent!==v)e.textContent=v};
 const ps=p=>`<u class="ps ${p.ps}">${p.ps}</u>`,sp=(i,p)=>{const e=$(i);if(e.textContent!==p.ps){e.textContent=p.ps;e.className='ps '+p.ps}};
-const GO=k=>k?foe().goal:HP0+(upOf(0).hp||0)*3,MX=k=>GO(k)*10,hp=(k,add=0)=>max(0,MX(k)-(G.score[1-k]+add)*10),weak=k=>!G.demo&&hp(k)>0&&hp(k)<=MX(k)*.35;
+const GO=k=>k?foe().goal:HP0+(upOf(0).hp||0),MX=k=>GO(k)*10,hp=(k,add=0)=>max(0,MX(k)-(G.score[1-k]+add)*10),weak=k=>!G.demo&&hp(k)>0&&hp(k)<=MX(k)*.35;
 const lvl=(v,k)=>v<=MX(k)*.35?' lr':v<=MX(k)*.6?' ly':'';
 const hbar=(k,v=hp(k),f=k)=>`<span class="hb${lvl(v,k)}${f?' f':''}" style="--h:${v/MX(k)*100}%;--c:${100/GO(k)}%"><s></s><i></i></span>`;
 function hbSet(e,k,v=hp(k)){e.className='hb'+lvl(v,k)+(k?' f':'');e.style.setProperty('--h',v/MX(k)*100+'%');e.style.setProperty('--c',100/GO(k)+'%')}
 // 딸피 얼굴: 둥근 그림에는 놀란 얼굴을, 큰 그림에는 땀과 숨소리를 얹는다
-const face2=(k,w=weak(k))=>{const c=w&&cutOf(k,'shock');return c?`<img class="sh" src="${c[0]}" alt="">`:`<img src="${artOf(k)}" alt="">`};
+const FB={taesan:[90,650],baram:[-15,745],dochaebi:[-15,745],daebak:[-20,860],dev:[80,690],seoa:[-10,765],rookie:[0,730],dozer:[25,750],bolt:[0,730],king:[65,645]},FS={dev:930,dozer:930,seoa:941},pct=x=>(x*100).toFixed(1)+'%';
+const favi=(src,sh)=>{const n=(src.match(/(?:hero_)?([a-z]+)(?:_shock)?\.webp/)||[])[1],W=sh?1672:900,[y,d]=sh?[0,FS[n]||880]:FB[n]||[0,740];return`<img src="${src}" alt="" style="width:${pct(W/d)};margin:${pct(-y/d)} 0 0 ${pct(.5-W/2/d)};max-width:none;display:block">`};
+const face2=(k,w=weak(k))=>{const c=w&&cutOf(k,'shock');return c?favi(c[0],1):favi(artOf(k))};
 function tired(i,k){const e=$(i),w=weak(k)&&!e.hidden;e.classList.toggle('wk',w);let o=$(i+'s');if(!o){o=document.createElement('div');o.id=i+'s';o.className=e.className.replace('wk','')+' sw';o.innerHTML='<i style="left:27%;top:26%"></i><i style="left:70%;top:31%;animation-delay:.5s"></i><i style="left:64%;top:47%;animation-delay:1s"></i><b>헉…<br>헉…</b>';e.after(o)}o.hidden=!w}
 function hud(){sp('mq',hero());sp('nq',foe());gzUI();set('s0',''+hp(0));set('s1',''+hp(1));hbSet($('h0'),0);hbSet($('h1'),1)}
 const UI=['pick','reveal','slot','menu','heroes'];const artOf=t=>t?foe().art:hero().art;const PRE=[...HEROES,...FOES].flatMap(h=>[h.art,...Object.values(h.cuts||{}).map(c=>c[0]),...[].filter(k=>h.cuts&&h.cuts[k]).map(k=>h.cuts[k][0].replace('.webp','_c.webp'))]).filter(Boolean).map(u=>{const i=new Image();i.src=u;return i});
@@ -967,14 +969,14 @@ function menu(t,p,go,f,home=true){hideUI();$('tri').hidden=$('cr').hidden=G.mode
 const VT=3.2;
 function versus(){hideUI();G.mode='vs';G.vt=0;G.vh=0;stare(0);const n=G.lv,side=(k,t)=>{const p=t?foe():hero();$('v'+k+'i').src=artOf(t);$('v'+k).style.setProperty('--c',p.tc||(t?'#7a2b2b':'#2b5f8a'));set('v'+k+'n',t?foe().n:G.pv?myName():p.n);sp('v'+k+'q',p);set('v'+k+'p',POS[p.ps]);set('v'+k+'s',p.team==='RIVAL'?'도전자':`${p.team} NO.${p.no}`)};side('l',0);side('r',1);
  set('vt',G.pv?'유저 대결':n===FOES.length-1?'마지막 상대':`${LAB[n]} 상대`);set('vg',`내 체력 ${MX(0)}, 상대 체력 ${MX(1)}`);
- $('vd').innerHTML=G.pv?'':FOES.map((f,i)=>`<li class="${i<n?'out':i===n?'on':''}"><span><img src="${f.art}" alt=""></span>${f.n}</li>`).join('');
+ $('vd').innerHTML=G.pv?'':FOES.map((f,i)=>`<li class="${i<n?'out':i===n?'on':''}"><span>${favi(f.art)}</span>${f.n}</li>`).join('');
  $('hud').style.visibility='hidden';$('tools').hidden=true;$('vs').hidden=false;SFX.whoosh();theme(1);if(G.pv)NET.wait=now()}
 function vsStep(dt){G.vt+=dt;if(!G.vh&&G.vt>.42){G.vh=1;SFX.slam();SFX.hit();flash(.8);quake(.5);voice(1,'sel',.45)}if(G.vt>VT)vsEnd()}
 function vsEnd(){$('vs').hidden=true;themeOff(.4);flash(.6);quarter();voice('mc','start',.15)}
 // 보상 고르기 화면
-function reward(n){hideUI();G.mode='reward';$('hud').style.visibility='hidden';$('tools').hidden=true;const u={...UP0(),...G.up},S=slices(false),mh=(HP0+u.hp*3)*10,one=(k,t)=>{const[v,at,o]=bump(u,k);let j=0;return`<button data-k="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${wheelSvg({S:upg(S,v)}).replace(/opacity="1"/g,()=>j++===at?'opacity="1"':'opacity=".35"')}</svg><b>${t}</b><span>한 칸 ★${o} → <em>★${min(8,o+1)}</em></span></button>`};
- $('rw').innerHTML=`<h2>보상을 고르세요</h2><p>고른 효과는 마지막 상대까지 계속돼요</p><div>${one('mn','최소 올리기')}${one('mx','최대 올리기')}<button data-k="hp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90Q8 62 10 34 14 12 32 12q13 1 18 14 5-13 18-14 18 0 22 22 2 28-40 56z" fill="#ff5f74" stroke="#fff8ea" stroke-width="4" stroke-linejoin="round"/><path d="M50 32v30M35 47h30" stroke="#fff8ea" stroke-width="9" stroke-linecap="round"/></svg><b>체력 올리기</b><span>내 체력 ${mh} → <em>${mh+30}</em></span></button></div>`;$('rw').hidden=false;SFX.jackpot();
- $('rw').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.mode!=='reward')return;G.up=b.dataset.k==='hp'?{...u,hp:u.hp+1}:bump(u,b.dataset.k)[0];SFX.slam();flash(.7);$('rw').hidden=true;start(n)})}
+function reward(n){hideUI();G.mode='reward';$('hud').style.visibility='hidden';$('tools').hidden=true;const u=UP0(),S=slices(false),mh=HP0*10,hu=rnd()<.5?1:2,one=(k,t)=>{const[v,at,o]=bump(u,k);let j=0;return`<button data-k="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${wheelSvg({S:upg(S,v)}).replace(/opacity="1"/g,()=>j++===at?'opacity="1"':'opacity=".35"')}</svg><b>${t}</b><span>한 칸 ★${o} → <em>★${min(8,o+1)}</em></span></button>`};
+ $('rw').innerHTML=`<h2>보상을 고르세요</h2><p>다음 상대 ${FOES[n].n}에게만 적용돼요</p><div>${one('mn','최소 올리기')}${one('mx','최대 올리기')}<button data-k="hp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90Q8 62 10 34 14 12 32 12q13 1 18 14 5-13 18-14 18 0 22 22 2 28-40 56z" fill="#ff5f74" stroke="#fff8ea" stroke-width="4" stroke-linejoin="round"/><path d="M50 32v30M35 47h30" stroke="#fff8ea" stroke-width="9" stroke-linecap="round"/></svg><b>체력 올리기</b><span>내 체력 ${mh} → <em>${mh+hu*10}</em></span></button></div>`;$('rw').hidden=false;SFX.jackpot();
+ $('rw').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.mode!=='reward')return;G.up=b.dataset.k==='hp'?{...u,hp:hu}:bump(u,b.dataset.k)[0];SFX.slam();flash(.7);$('rw').hidden=true;start(n)})}
 function start(lv,first=0){if(!lv||G.pv)G.up=UP0();if(!G.pv)leave();G.lv=lv;G.demo=false;G.scene=null;document.body.classList.remove('cine');audio();G.score=[0,0];G.streak=[0,0];G.q=1;G.dry=0;G.first=first;G.hot=false;themeOff(.4);dress();document.activeElement?.blur();versus()}
 new Image().src='hoop.webp';function pickHero(){leave();audio();themeOff();G.demo=false;G.scene=null;document.body.classList.remove('cine');G.mode='hero';G.off=0;G.st=0;cut=true;hideUI();$('hud').style.visibility='hidden';$('heroes').hidden=false;music('pick');showHero(G.hero)}
 function showHero(i,quiet){G.hero=(i+HEROES.length)%HEROES.length;const h=hero();wear(me.o,{...h,bn:myName()});me.sc=h.sc;Object.assign(me,{x:0,y:0,z:7.4,f:0,spin:0,lean:0,spd:0,pose:'finger'});op.o.g.position.set(0,-50,0);if(quiet){portrait('art',0);$('cv').classList.toggle('soft',!!h.art);me.o.g.visible=ballM.visible=!h.art;return}SFX.flip();$('nmi').placeholder=h.n;
@@ -1025,7 +1027,7 @@ addEventListener('pointerdown',()=>{if(!ac){audio()}},{once:true});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>G.demo||G.pv||!['pick','reveal','scene','pause'].includes(G.mode)?{}:{hero:G.hero,lv:G.lv,score:G.score,q:G.q,first:G.first});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});
 setTimeout(loadSnd,900);
-window.duel={SPD,bump,UP0,FU,EZ,reward,wheelSvg,FHP,get HP0(){return HP0},tally,hp,weak,strike,gzUI,wheel,tap,landed,slices,get WH(){return WH},wins,PCM,theme,themeOff,voice,vid,comic,NET,seek,paintMode,gym,uC,HEROES,pickHero,showHero,G,P,B,FOES,TY,AU,SFX,tick,scene,start,quarter,toggle,fight,judge,points,slot,pull,aiPick,over,get SL(){return SL},stop(){live=false}};
+window.duel={favi,face2,SPD,bump,UP0,FU,EZ,reward,wheelSvg,FHP,get HP0(){return HP0},tally,hp,weak,strike,gzUI,wheel,tap,landed,slices,get WH(){return WH},wins,PCM,theme,themeOff,voice,vid,comic,NET,seek,paintMode,gym,uC,HEROES,pickHero,showHero,G,P,B,FOES,TY,AU,SFX,tick,scene,start,quarter,toggle,fight,judge,points,slot,pull,aiPick,over,get SL(){return SL},stop(){live=false}};
 }
 if(!window.claude?.use)document.getElementById('hm').style.display='none'; // 매칭은 아직 GitHub 버전에서 지원하지 않는다
 </script>
