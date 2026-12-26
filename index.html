@@ -196,6 +196,8 @@ kbd{font:600 14px/1 "IBM Plex Sans KR",sans-serif;background:var(--paper);color:
 @media(max-width:640px) and (max-height:740px){#vx{top:58%;font-size:24vw}#hc .job{display:none}#hc p{padding:3px 9px!important;margin-top:5px!important;font-size:14px!important}#hc h2{font-size:38px!important}#art{height:54vh!important}}
 @media(max-width:640px){#hl{gap:4px}#hl button{font-size:13px;letter-spacing:-.03em}}
 @media(max-width:640px){#rw{padding:16px 8px}#rw div{gap:7px}#rw button{padding:14px 4px;border-width:3px}#rw svg{width:25vw}#rw b{font-size:min(5.2vw,22px)}#rw span{font-size:min(3.6vw,15px)}#rw em{display:block;font-size:1.7em;line-height:1.1}}
+.gz{align-items:center}.gz b,.how .bs .gz b{all:unset;font:600 13px/1 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;color:#fff8ea;margin-right:3px}#hud .gz b{font:600 13px/1 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif!important;color:#fff8ea!important;-webkit-text-stroke:0!important}#hud .gz{position:static!important;grid-column:1/-1;width:max-content;margin-top:7px;min-height:17px;box-sizing:border-box;padding-top:0;padding-bottom:0}#hud #gz1{justify-self:end}.gz.full{font-weight:700}
+@media(min-width:641px){#tri3{top:134px!important}body:has(#pick:not([hidden])) #hud{z-index:5}#pt{margin-top:28px!important}}@media(min-width:641px) and (max-height:480px){#tri3{top:112px!important}}@media(max-width:640px){.gz b,.how .bs .gz b{font-size:11px}}
 </style>
 <div id="hud"><div class="pt"><span id="mn"></span><u class="ps" id="mq"></u><b id="s0">0</b><span class="hb" id="h0"><s></s><i></i></span><div id="gz0" class="gz"></div></div><div id="gl"></div><div class="pt" id="n1"><b id="s1">0</b><span id="nm"></span><u class="ps" id="nq"></u><span class="hb f" id="h1"><s></s><i></i></span><div id="gz1" class="gz"></div></div></div>
 <div class="bar a"></div><div class="bar z"></div><div id="shout" class="big" role="status"></div>
@@ -372,15 +374,20 @@ const SFX={
  horn(){for(const f of[233,294,349])osc(f,.9,.14,'sawtooth',f)}};
 /* ───────── 미리 만든 음악과 목소리: sound.js를 뒤에서 받아 준비되면 바꿔 튼다. 못 받으면 위의 합성음 그대로 ───────── */
 const PCM={ok:false,b:{},base:null,th:null,vc:null,q:0};
-function loadSnd(){if(PCM.req)return;PCM.req=1;const s=document.createElement('script');s.src='sound.js';s.onload=()=>{PCM.raw=window.SND;decode()};document.body.appendChild(s)}
+function loadSnd(){if(PCM.req)return;PCM.req=1;const s=document.createElement('script');s.src='sound.js';s.onload=()=>{PCM.raw=window.SND;decode();for(const f of['music1.js','music2.js']){const m=document.createElement('script');m.src=f;m.onload=want;document.body.appendChild(m)}};document.body.appendChild(s)}
 const unb=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
 async function decode(){if(!ac||!PCM.raw||PCM.dec)return;PCM.dec=1;const R=PCM.raw;try{
   PCM.bg=ac.createGain();PCM.bg.gain.value=1;PCM.bg.connect(AU.lp);PCM.tg=ac.createGain();PCM.tg.gain.value=.62;PCM.tg.connect(AU.out);PCM.vg=ac.createGain();PCM.vg.gain.value=1.15;PCM.vg.connect(AU.out);const e=ac.createGain();e.gain.value=.13;PCM.vg.connect(e).connect(AU.rev);
-  PCM.v=await ac.decodeAudioData(unb(R.v));for(const k of['pick','menu','duel'])PCM.b[k]=await ac.decodeAudioData(unb(R.m[k][0]));PCM.ok=true;if(AU.mode){const m=AU.mode;base(m)}
-  for(const k in R.m)if(!PCM.b[k])PCM.b[k]=await ac.decodeAudioData(unb(R.m[k][0]))}catch(e){console.warn('sound',e)}}
-function loop(k,to,at=0){const b=PCM.b[k];if(!b)return null;const L=PCM.raw.m[k][1],s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+L;g.gain.setValueAtTime(at?0:1,t);if(at)g.gain.linearRampToValueAtTime(1,t+at);s.connect(g).connect(to);s.start(t,.1);return{s,g,k}}
+  PCM.v=await ac.decodeAudioData(unb(R.v));for(const k of['pick','menu','duel'])PCM.b[k]=await ac.decodeAudioData(unb(R.m[k][0]));PCM.ok=true;if(AU.mode){const m=AU.mode;base(m)}want()}catch(e){console.warn('sound',e)}}
+/* 선수 곡은 지금 쓰는 것만 푼다(휴대폰 메모리). 다 풀리면 그 순간 있어야 할 자리에서 튼다 */
+const UI_=['menu','pick','duel'],av_=f=>(f&&f.art||'').replace(/^hero_|\.webp$/g,''),now_=()=>[vid(0),G.mode==='hero'?av_(FOES[0]):G.mode==='reward'?av_(FOES[G.lv+1]):vid(1)];
+async function need(k){if(!PCM.ok||PCM.b[k]||!PCM.raw.m[k]||(PCM.bz||={})[k])return;PCM.bz[k]=1;try{PCM.b[k]=await ac.decodeAudioData(unb(PCM.raw.m[k][0]))}catch(e){console.warn('music',e)}PCM.bz[k]=0;
+ for(const j in PCM.b)if(!UI_.includes(j)&&!now_().includes(j)&&j!==PCM.th?.k&&j!==PCM.base?.k)delete PCM.b[j];
+ if(G.mode==='hero'&&k===vid(0))theme(0);else if(G.mode==='vs'&&k===vid(1))theme(1);if(AU.mode==='duel'&&k===vid(0)&&PCM.base?.k!==k)base('duel')}
+function want(){for(const k of now_())if(k)need(k)}
+function loop(k,to,at=0,off=0){const b=PCM.b[k];if(!b)return null;const L=PCM.raw.m[k][1],s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+L;g.gain.setValueAtTime(at?0:1,t);if(at)g.gain.linearRampToValueAtTime(1,t+at);s.connect(g).connect(to);s.start(t,.1+off*L);return{s,g,k}}
 const fade=(o,d)=>{if(!o)return;const t=ac.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setTargetAtTime(0,t,d/3);o.s.stop(t+d*1.6)};
-function base(m){fade(PCM.base,.5);PCM.base=null;if(mus&&PCM.b[m]&&m!=='win')PCM.base=loop(m,PCM.bg,.25)}
+function base(m){fade(PCM.base,.5);PCM.base=null;if(m==='duel'){want();const k=vid(0);if(PCM.b[k]){if(mus)PCM.base=loop(k,PCM.bg,.4,.5);return}}if(mus&&PCM.b[m]&&m!=='win')PCM.base=loop(m,PCM.bg,.25)}
 /* 선수 테마: 결정적인 순간에 배경음악을 밀어내고 처음부터 터진다 */
 const vid=t=>((t?foe():hero()).art||'').replace(/^hero_|\.webp$/g,'');
 function theme(t){if(!PCM.ok||!mus)return;const k=vid(t);if(!PCM.b[k]||PCM.th&&PCM.th.k===k)return;fade(PCM.th,.1);PCM.bg.gain.setTargetAtTime(0,ac.currentTime,.02);PCM.th=loop(k,PCM.tg)}
@@ -723,7 +730,7 @@ function pickUI(fresh){const M=G.hand[0],pk=G.pick[0],A=mine0();
  if(G.pv)$('ow').textContent=!G.hand[1].length?'상대가 카드를 받는 중':G.ol?'상대는 준비 끝':'상대가 고르는 중';$('ow').hidden=!G.pv;$('fight').hidden=true;
  set('pt',G.lock?'상대를 기다리는 중':A?'내 공격! 한 장을 내세요':'내 수비! 한 장을 내세요');$('pt').className=A?'a':'d';
  const hs=G.gz[0]>=GF?'<p class="hs">필살기 준비 완료! 이번 룰렛은 ★3부터 나와요</p>':G.gz[1]>=GF?'<p class="hs o">상대의 필살기가 준비됐어요!</p>':G.streak[0]>=2?'<p class="hs">불붙었다! 이번에 이기면 데미지 +10</p>':G.streak[1]>=2?'<p class="hs o">상대가 불붙었어요. 이번에 끊으세요!</p>':'';
- const sd=k=>{const n=G.gz[k],p=k?foe():hero(),w=weak(k);return`<div class="bp ${k?'':'me'} ${w?'wkb':''}"><span class="av">${face2(k)}</span><span class="nl"><b class="nm">${esc(k?foe().n:G.pv?myName():p.n)}</b>${ps(p)}</span><b class="hn">${hp(k)}</b>${hbar(k,hp(k),0)}<span class="gz ${n>=GF?'full':''}">${n>=GF?'필살기!':Array.from({length:GF},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`};
+ const sd=k=>{const n=G.gz[k],p=k?foe():hero(),w=weak(k);return`<div class="bp ${k?'':'me'} ${w?'wkb':''}"><span class="av">${face2(k)}</span><span class="nl"><b class="nm">${esc(k?foe().n:G.pv?myName():p.n)}</b>${ps(p)}</span><b class="hn">${hp(k)}</b>${hbar(k,hp(k),0)}<span class="gz ${n>=GF?'full':''}">${n>=GF?'필살기 룰렛! ★3~5':'<b>필살기</b>'+Array.from({length:GF},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`};
  $('slots').innerHTML=`<div class="how"><div class="bs">${sd(1)}${sd(0)}</div><p class="tip">상대 카드에 강하면 별 +2</p>${hs}</div>`;
  $('hand').className=M.length>3?'four':'';$('hand').innerHTML=M.map((c,i)=>`<button class="card ${c.t==='J'?'jack':''} ${i===G.cur&&!touch?'cur':''} ${pk.length?(pk[0]===i?'sel':'used'):''} ${fresh===-1||fresh===i?'deal':''}" style="animation-delay:${fresh===-1?i*.07:.1}s" data-i="${i}">${c.t==='J'?face(c):`<span class="in" style="background:var(--${c.t})">${ic(c.t)}<b>${nm(c.t)}</b><em class="od">${nm(BEATS[c.t],1)}에 강함</em></span>`}</button>`).join('');
  $('hand').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.cur=+b.dataset.i;toggle(G.cur)})}
@@ -773,7 +780,7 @@ function tally(win,Z,tie){if(win<0){$('tly').innerHTML=`<h2>막상막하!</h2><p
 function tallyEnd(){$('tly').hidden=true;G.mode='pick';nextBout()}
 /* ───────── 별 룰렛: 누르면 미끄러지다 멈춘다. 주특기 카드는 황금 칸이 두 배 ───────── */
 let WH=null;const WC=['','#5b6275','#7a8296','#3f86c9','#d9622f','#ffc931','#ff9ecb','#ff74e0','#d58bff'];
-const GF=4,gzUI=()=>[0,1].forEach(k=>{const e=$('gz'+k),n=(G.gz||[0,0])[k];e.className='gz'+(n>=GF?' full':'');e.innerHTML=n>=GF?'필살기!':Array.from({length:GF},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')});
+const GF=4,gzUI=()=>[0,1].forEach(k=>{const e=$('gz'+k),n=(G.gz||[0,0])[k];e.className='gz'+(n>=GF?' full':'');e.innerHTML=n>=GF?'필살기 룰렛! ★3~5':'<b>필살기</b>'+Array.from({length:GF},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')});
 // 게이지: 이기면 1칸, 지면 2칸. 네 칸이 차면 다음 룰렛이 필살기 룰렛(★3 이상만)이 된다
 const ULT=[[5,18],[3,15],[4,20],[3,14],[5,14],[4,19]];
 const slices=g=>g?[[5,16],[1,9],[3,12],[2,14],[4,14],[1,9],[3,12],[2,14]]:[[5,8],[1,13],[3,12],[2,14],[4,14],[1,13],[3,12],[2,14]];
@@ -974,12 +981,12 @@ function versus(){hideUI();G.mode='vs';G.vt=0;G.vh=0;stare(0);const n=G.lv,side=
 function vsStep(dt){G.vt+=dt;if(!G.vh&&G.vt>.42){G.vh=1;SFX.slam();SFX.hit();flash(.8);quake(.5);voice(1,'sel',.45)}if(G.vt>VT)vsEnd()}
 function vsEnd(){$('vs').hidden=true;themeOff(.4);flash(.6);quarter();voice('mc','start',.15)}
 // 보상 고르기 화면
-function reward(n){hideUI();G.mode='reward';$('hud').style.visibility='hidden';$('tools').hidden=true;const u=UP0(),S=slices(false),mh=HP0*10,hu=rnd()<.5?1:2,one=(k,t)=>{const[v,at,o]=bump(u,k);let j=0;return`<button data-k="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${wheelSvg({S:upg(S,v)}).replace(/opacity="1"/g,()=>j++===at?'opacity="1"':'opacity=".35"')}</svg><b>${t}</b><span>한 칸 ★${o} → <em>★${min(8,o+1)}</em></span></button>`};
+function reward(n){hideUI();G.mode='reward';want();$('hud').style.visibility='hidden';$('tools').hidden=true;const u=UP0(),S=slices(false),mh=HP0*10,hu=rnd()<.5?1:2,one=(k,t)=>{const[v,at,o]=bump(u,k);let j=0;return`<button data-k="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${wheelSvg({S:upg(S,v)}).replace(/opacity="1"/g,()=>j++===at?'opacity="1"':'opacity=".35"')}</svg><b>${t}</b><span>한 칸 ★${o} → <em>★${min(8,o+1)}</em></span></button>`};
  $('rw').innerHTML=`<h2>보상을 고르세요</h2><p>다음 상대 ${FOES[n].n}에게만 적용돼요</p><div>${one('mn','최소 올리기')}${one('mx','최대 올리기')}<button data-k="hp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90Q8 62 10 34 14 12 32 12q13 1 18 14 5-13 18-14 18 0 22 22 2 28-40 56z" fill="#ff5f74" stroke="#fff8ea" stroke-width="4" stroke-linejoin="round"/><path d="M50 32v30M35 47h30" stroke="#fff8ea" stroke-width="9" stroke-linecap="round"/></svg><b>체력 올리기</b><span>내 체력 ${mh} → <em>${mh+hu*10}</em></span></button></div>`;$('rw').hidden=false;SFX.jackpot();
  $('rw').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.mode!=='reward')return;G.up=b.dataset.k==='hp'?{...u,hp:hu}:bump(u,b.dataset.k)[0];SFX.slam();flash(.7);$('rw').hidden=true;start(n)})}
-function start(lv,first=0){if(!lv||G.pv)G.up=UP0();if(!G.pv)leave();G.lv=lv;G.demo=false;G.scene=null;document.body.classList.remove('cine');audio();G.score=[0,0];G.streak=[0,0];G.q=1;G.dry=0;G.first=first;G.hot=false;themeOff(.4);dress();document.activeElement?.blur();versus()}
+function start(lv,first=0){if(!lv||G.pv)G.up=UP0();if(!G.pv)leave();G.lv=lv;G.demo=false;G.scene=null;document.body.classList.remove('cine');audio();G.score=[0,0];G.streak=[0,0];G.q=1;G.dry=0;G.first=first;G.hot=false;themeOff(.4);dress();document.activeElement?.blur();want();versus()}
 new Image().src='hoop.webp';function pickHero(){leave();audio();themeOff();G.demo=false;G.scene=null;document.body.classList.remove('cine');G.mode='hero';G.off=0;G.st=0;cut=true;hideUI();$('hud').style.visibility='hidden';$('heroes').hidden=false;music('pick');showHero(G.hero)}
-function showHero(i,quiet){G.hero=(i+HEROES.length)%HEROES.length;const h=hero();wear(me.o,{...h,bn:myName()});me.sc=h.sc;Object.assign(me,{x:0,y:0,z:7.4,f:0,spin:0,lean:0,spd:0,pose:'finger'});op.o.g.position.set(0,-50,0);if(quiet){portrait('art',0);$('cv').classList.toggle('soft',!!h.art);me.o.g.visible=ballM.visible=!h.art;return}SFX.flip();$('nmi').placeholder=h.n;
+function showHero(i,quiet){G.hero=(i+HEROES.length)%HEROES.length;const h=hero();wear(me.o,{...h,bn:myName()});me.sc=h.sc;Object.assign(me,{x:0,y:0,z:7.4,f:0,spin:0,lean:0,spd:0,pose:'finger'});op.o.g.position.set(0,-50,0);if(quiet){portrait('art',0);$('cv').classList.toggle('soft',!!h.art);me.o.g.visible=ballM.visible=!h.art;return}SFX.flip();want();theme(0);$('nmi').placeholder=h.n;
  portrait('art',0);$('cv').classList.toggle('soft',!!h.art);me.o.g.visible=ballM.visible=!h.art;$('art').classList.remove('in');void $('art').offsetWidth;$('art').classList.add('in');
  $('hc').innerHTML=`<h2>${h.n}${ps(h)}</h2><div class="job">${h.ty?icon(ICA[h.ty]):h.see?icon('<path d="M2 30h7M55 30h7" stroke="#fff8ea" stroke-width="7"/><rect x="8" y="19" width="22" height="23" rx="9" fill="#9fdcff" stroke="#fff8ea" stroke-width="4"/><rect x="34" y="19" width="22" height="23" rx="9" fill="#9fdcff" stroke="#fff8ea" stroke-width="4"/>'):h.heal?icon('<path d="M32 56Q6 38 8 22 11 9 22 10q7 1 10 8 3-7 10-8 11-1 14 12 2 16-24 34z" fill="#ff6b7f" stroke="#fff8ea" stroke-width="4" stroke-linejoin="round"/><path d="M32 23v17M23.5 31.500h17" stroke="#fff8ea" stroke-width="6"/>'):SLOT}<b>${h.job}</b></div><p class="pos">${ps(h)} ${POS[h.ps]}</p><p>${h.ab}</p><p class="sg">필살기 <b>${h.sig}</b></p>`;
  voice(0,'sel',.05);$('hl').innerHTML=HEROES.map((x,k)=>`<button data-i="${k}" class="${k===G.hero?'on':''}">${x.n}</button>`).join('');$('hl').querySelectorAll('button').forEach(b=>b.onclick=()=>showHero(+b.dataset.i))}
