@@ -19,3 +19,5 @@ python3 -m http.server 8000
 - three.js r128 (MIT)
 - 인체 모델: Quaternius Universal Base Characters (CC0)
 - 캐릭터 그림: 이미지 생성 AI로 제작
+- 선수 목소리: AI 음성 (Supertonic 3으로 생성)
+- 음악과 효과음: 직접 합성
