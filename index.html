@@ -20,7 +20,7 @@ b,h1,.big{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-wei
 kbd{font:600 14px/1 "IBM Plex Sans KR",sans-serif;background:var(--paper);color:var(--deep);border-radius:5px;padding:6px 8px;display:inline-block}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}}
-#paper{display:none}#mt,#mp{word-break:keep-all;overflow-wrap:anywhere}</style>
+#paper{display:none}#go.ask{animation:ask 1s ease-in-out infinite}@keyframes ask{50%{transform:scale(1.035);box-shadow:0 0 0 7px rgba(255,210,30,.35)}}@media(prefers-reduced-motion:reduce){#go.ask{animation:none}}#mt,#mp{word-break:keep-all;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <canvas id="cv" aria-label="1대1 농구 승부 장면"></canvas><div id="cm" hidden></div><div id="ill" hidden><img alt=""></div><div id="paper"></div><div id="rw" hidden></div><div id="tri3" role="img" aria-label="빨간 카드는 파란 카드에, 파란 카드는 보라 카드에, 보라 카드는 빨간 카드에 강함" hidden><svg viewBox="0 0 100 92"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.200" markerHeight="4.200" orient="auto"><path d="M1 1L7 5L1 9" fill="none" stroke="#fff8ea" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g stroke="#fff8ea" stroke-width="4.500" stroke-linecap="round"><path d="M60 33L73 56" marker-end="url(#ah)"/><path d="M64 76L38 76" marker-end="url(#ah)"/><path d="M27 56L40 33" marker-end="url(#ah)"/></g><g stroke="#fff8ea" stroke-width="3"><circle cx="50" cy="16" r="13.500" style="fill:var(--P)"/><circle cx="83" cy="75" r="13.500" style="fill:var(--S)"/><circle cx="17" cy="75" r="13.500" style="fill:var(--F)"/></g></svg></div><div id="vs" hidden><div class="vp" id="vl"><img id="vli" alt=""></div><div class="vp" id="vr"><img id="vri" alt=""></div><p class="vn" id="vlb"><small id="vls"></small><span id="vln"></span><u class="ps" id="vlq"></u><em id="vlp"></em></p><p class="vn" id="vrb"><small id="vrs"></small><u class="ps" id="vrq"></u><span id="vrn"></span><em id="vrp"></em></p><div id="vx">VS</div><div id="vh"><p id="vt"></p><p id="vg"></p></div><ol id="vd"></ol></div><div id="qte" hidden><div><span id="qa"></span><span id="qr"></span><div id="qt"><p id="qx"></p><p id="qs"></p></div></div></div><div id="tly" hidden></div><div id="lines"></div>
@@ -216,7 +216,7 @@ body:has(#ill.sht:not([hidden])) #lines{opacity:.22!important}
 #ill.sht i{animation:sbo 1s cubic-bezier(.1,.8,.3,1) both!important}#ill.sht i svg{animation:sbr 1s cubic-bezier(.15,.6,.4,1) both}#ill.sht i::before{animation:none;opacity:.75}
 @keyframes sbo{from{left:42.5%;top:5%;scale:.76}to{left:40.5%;top:-1.5%;scale:.68}}@keyframes sbr{from{transform:rotate(0)}to{transform:rotate(150deg)}}
 @media(max-aspect-ratio:1/1){#ill.sht i{animation-name:sbo2!important}@keyframes sbo2{from{left:23%;top:5%;scale:.95}to{left:19%;top:.5%;scale:.85}}}
-#mt,#mp{word-break:keep-all;overflow-wrap:anywhere}</style>
+#go.ask{animation:ask 1s ease-in-out infinite}@keyframes ask{50%{transform:scale(1.035);box-shadow:0 0 0 7px rgba(255,210,30,.35)}}@media(prefers-reduced-motion:reduce){#go.ask{animation:none}}#mt,#mp{word-break:keep-all;overflow-wrap:anywhere}</style>
 <div id="hud"><div class="pt"><span id="mn"></span><u class="ps" id="mq"></u><b id="s0">0</b><span class="hb" id="h0"><s></s><i></i></span><div id="gz0" class="gz"></div></div><div id="gl"></div><div class="pt" id="n1"><b id="s1">0</b><span id="nm"></span><u class="ps" id="nq"></u><span class="hb f" id="h1"><s></s><i></i></span><div id="gz1" class="gz"></div></div></div>
 <div class="bar a"></div><div class="bar z"></div><div id="shout" class="big" role="status"></div>
 <div id="pick" hidden><img id="pa" class="pk a" alt="" hidden><img id="pb" class="pk b" alt="" hidden><h2 id="pt"></h2><div id="opp"><span>상대 손패</span><span id="ohand"></span><span id="ow" hidden></span><span id="tm" hidden></span></div><div id="slots"></div><div id="hand"></div><button id="fight"></button></div>
@@ -228,7 +228,7 @@ body:has(#ill.sht:not([hidden])) #lines{opacity:.22!important}
 <div id="tools"><button id="bc">흑백</button><button id="bm">음악 켬</button><button id="bs">소리 켬</button><button id="bp">멈춤</button></div>
 <div id="menu"><div id="box"><h1 id="mt"></h1><p id="mp"></p><div id="tri"></div><button id="go"></button><button id="alt" hidden>다른 상대 찾기</button><button id="home">처음으로</button><p id="cr">선수 목소리는 AI 음성이에요 (Supertonic 3)</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="player.js"></script><script src="online.js?v=24"></script>
+<script src="player.js"></script><script src="online.js?v=26"></script>
 <script src="body_seoar.js?v=19"></script><script src="body_woojin.js?v=19"></script><script src="body_baramr.js?v=19"></script><script src="body_dozer.js?v=19"></script><script src="body_dev.js?v=19"></script><script src="body_bolt.js?v=19"></script><script src="body_king.js?v=19"></script><script src="body_taesanr.js?v=19"></script><script src="body_yunjae.js?v=19"></script><script src="body_taepung.js?v=19"></script>
 <script>
 {
@@ -892,14 +892,25 @@ const DT=30;
 function draft(){NET.on='draft';NET.dt=now();NET.re=0;SFX.good();pickHero(1)}
 function ready(){if(NET.on!=='draft'||NET.D.rd)return;Object.assign(NET.D,{rd:1,h:G.hero,n:myName()});SFX.lock();$('hg').textContent='준비 완료!';pub();netTick()}
 function draftTick(d,id){if(d&&(d.m!==NET.m||d.s!=='play')||!d&&now()-NET.seen>20000){netLost('상대가 나갔어요.');return}
- if(!d)return;const t=max(0,DT-((now()-NET.dt)/1000|0));if(!t&&!NET.D.rd)ready();
+ if(!d){if(now()-NET.seen>1500)$('hh').textContent=`${NET.code?'친구':'상대'} ${NET.room.left==='away'?'화면이 꺼졌어요':'연결이 끊겼어요'}. 돌아오길 기다리는 중`;return}const t=max(0,DT-((now()-NET.dt)/1000|0));if(!t&&!NET.D.rd)ready();
  if(NET.D.rd&&d.rd){NET.on='play';startPv(d,id);return}
  if(now()-NET.dt>(DT+25)*1000){netLost('상대가 응답하지 않아요.');return}
  const nm_=NET.code?'친구':'상대';$('hh').textContent=NET.D.rd?`${nm_}가 선수를 고르는 중이에요`:d.rd?`${nm_}는 준비 끝! 선수를 고르세요 ${t}초`:`${nm_}를 만났어요! 선수를 고르세요 ${t}초`}
-function versusPick(){if(NET.on==='draft'){if(NET.code)toLobby();title();return}if(window.claude?.use)return seek();if(NET.code)return seek();leave();audio();G.mode='match';showHero(G.hero,true);menu('사람과 대결','친구에게 링크를 보내 둘이 붙거나, 지금 들어와 있는 아무나와 붙어요. 상대를 만나면 둘 다 선수를 골라요. 등에 새긴 이름은 상대에게 보여요.','친구 초대하기',()=>{NET.code=ONLINE.rid(6);NET.host=true;try{history.replaceState(null,'','?r='+NET.code)}catch(e){}share();seek()});alt('아무나와 바로 붙기',()=>{NET.code='';seek()})}
+function asked(d,id){const gone=!d&&now()-NET.seen>20000||d&&(d.s==='bye'||d.s==='play'&&d.m!==NET.m||!NET.code&&d.s==='seek'&&d.pf!==id),st=gone?2:d&&d.s==='seek'&&d.pf===id?1:0,who=NET.code?'친구':'상대';if(!st||st===NET.ask||NET.ask===2)return;NET.ask=st;
+ if(st===1){set('mt','한 판 더?');set('mp',`${clean(d.n,foe().n)} 님이 다시 붙자고 해요! 받으면 둘 다 선수를 다시 골라요.`);$('go').textContent='도전 받기';$('go').classList.add('ask');SFX.jackpot();quake(.2)}
+ else{$('go').classList.remove('ask');set('mp',`${who}가 나갔어요.`);$('go').textContent=NET.code?'친구 다시 기다리기':'다른 상대 찾기';act=()=>{leave();seek()};if(!NET.code)$('alt').hidden=true}}
+let INV=0;
+function invite(){if(!window.ONLINE||window.claude?.use)return;const c=NET.code,n='r-'+c;if(!NET.room||NET.room.name!==n){NET.room?.close();wired(ONLINE.join(n))}const R_=NET.room,t0=now();let st='',up=0;clearInterval(INV);
+ const go=act;const show=()=>{if(G.mode!=='menu'||NET.on||NET.code!==c||NET.host||NET.room!==R_){clearInterval(INV);return}
+  if(R_.up&&!up)up=now();const here=others().some(p=>p.d.s!=='bye'),x=here?'on':up&&now()-up>4500||!up&&now()-t0>15000?'off':st==='on'?'off':st||'chk';if(x===st)return;st=x;
+  if(x==='chk'){set('mp','친구가 지금 있는지 확인하고 있어요.');$('go').textContent='도전 받기';act=go}
+  else if(x==='on'){set('mt','친구의 도전장!');set('mp','친구가 지금 기다리고 있어요! 도전 받기를 누르면 둘이 같이 선수를 고르고 시작해요.');$('go').textContent='도전 받기';$('go').classList.add('ask');act=go;alt('혼자 하거나 다른 사람과 하기',()=>{toLobby();title()})}
+  else{$('go').classList.remove('ask');set('mt','친구가 지금 없어요');set('mp',up?'친구가 게임을 닫았거나 화면을 꺼 뒀어요. 친구가 돌아오면 이 화면에 바로 알려드려요.':'대결 서버에 연결하지 못했어요. 인터넷 연결을 확인해 보세요.');$('go').textContent='친구 다시 부르기';act=()=>{share();go()};alt('혼자 하거나 다른 사람과 하기',()=>{toLobby();title()})}};
+ show();INV=setInterval(show,300)}
+function versusPick(){if(NET.on==='draft'){if(NET.code)toLobby();title();return}if(window.claude?.use)return seek();if(NET.code)return seek();leave();audio();G.mode='match';showHero(G.hero,true);menu('사람과 대결','친구에게 링크를 보내 둘이 붙거나, 지금 들어와 있는 아무나와 붙어요. 상대를 만나면 둘 다 선수를 골라요. 등에 새긴 이름은 상대에게 보여요.','친구 초대하기',()=>{NET.code=ONLINE.rid(6);NET.host=true;try{sessionStorage.setItem('duel-host',NET.code)}catch(e){}try{history.replaceState(null,'','?r='+NET.code)}catch(e){}share();seek()});alt('아무나와 바로 붙기',()=>{NET.code='';seek()})}
 async function share(){const u=urlOf(NET.code),t='원 온 원 한 판 붙자! 링크를 누르면 바로 시작돼요.';NET.said='';if(touch&&navigator.share){try{await navigator.share({title:'원 온 원: 카드 농구',text:t,url:u});NET.said='링크를 보냈어요.';return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);NET.said='링크를 복사했어요. 친구에게 붙여넣어 보내세요.'}catch(e){NET.said='아래 링크를 길게 눌러 복사해 보내세요.'}}
-function toLobby(){NET.code='';NET.host=false;NET.pref=null;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function toLobby(){if(/^r-/.test(NET.room?.name||'')){NET.room.close();NET.room=null}NET.code='';NET.host=false;NET.pref=null;NET.said='';try{history.replaceState(null,'',location.pathname)}catch(e){}}
 const pub=()=>{NET.room&&NET.room.presence({d:JSON.parse(JSON.stringify(NET.D))}).catch(()=>{})};
 const others=()=>NET.room?NET.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.d&&p.presence.d.v===10).map(p=>({id:p.peer,d:p.presence.d})):[];
 const myId=()=>NET.room?.peers().find(p=>p.sameTab)?.peer;
@@ -908,25 +919,31 @@ async function seek(pref=null){themeOff();NET.pref=pref;NET.on='seek';NET.t0=now
  menu('상대 찾는 중',pref?'같은 상대에게 다시 붙자고 했어요.':'연결하고 있어요.',NET.code&&NET.host?'링크 다시 보내기':'기다리지 않고 AI와 하기',()=>{if(NET.code&&NET.host)share();else{leave();start(0)}});if(NET.code)alt('아무나와 바로 붙기',()=>{leave();toLobby();seek()});$('tri').hidden=$('cr').hidden=true;
  const r=await netInit();if(NET.on!=='seek')return;
  if(!r){NET.on='';menu('연결할 수 없어요','대결 서버에 연결하지 못했어요. 인터넷 연결을 확인하거나 다른 와이파이, 데이터로 다시 해보세요.','다시 연결',()=>seek());alt('AI와 하기',()=>{leave();start(0)});return}
- NET.k=Math.random().toString(36).slice(2,10);NET.D={...(NET.D||{}),v:10,n:myName(),h:G.hero,s:'seek',rd:0,w:null,k:NET.k};pub();netTick()}
-function leave(){if(NET.on||NET.D){NET.on='';NET.D=null;NET.opp=null;NET.gap=false;NET.room?.presence({d:null}).catch(()=>{})}G.pv=null}
+ NET.k=Math.random().toString(36).slice(2,10);NET.D={...(NET.D||{}),v:10,n:myName(),h:G.hero,s:'seek',rd:0,w:null,pf:pref||null,k:NET.k};pub();netTick()}
+function leave(){if(NET.on||NET.D){NET.on='';NET.D=null;NET.opp=null;NET.ask=0;NET.gap=false;NET.room?.presence({d:null}).catch(()=>{})}G.pv=null}
 function netLost(msg){if(!NET.on)return;const cut_=NET.room&&NET.room.up===false,w=G.mode!=='over'&&NET.on==='play'&&!cut_;if(cut_)msg='내 인터넷이나 대결 서버 연결이 끊겨서 경기를 끝냈어요.';leave();SL=WH=null;G.scene=null;G.hot=false;document.body.classList.remove('cine');duck(false);stare(0);themeOff();G.mode='over';me.pose='roar';op.pose='stand';music('win');menu(w?'기권승!':'매칭 종료',msg,NET.code?'친구 다시 기다리기':'다른 상대 찾기',()=>seek());if(NET.code)alt('아무나와 바로 붙기',()=>{toLobby();seek()})}
 const oppD=()=>{const p=others().find(p=>p.id===NET.opp);return p?p.d:null},oppQ=q=>{const d=oppD();if(!d||d.m!==NET.m)return null;return[d.c,d.p].find(x=>x&&x.q===q)||null};
-function made(p){NET.opp=p.id;NET.on='hand';NET.m=[NET.k,p.d.k].sort().join('-');NET.hs=now();Object.assign(NET.D,{s:'play',w:p.id,wk:p.d.k,m:NET.m,rd:0,c:null,p:null});pub()}
+function made(p){NET.ask=0;NET.opp=p.id;NET.on='hand';NET.m=[NET.k,p.d.k].sort().join('-');NET.hs=now();Object.assign(NET.D,{s:'play',w:p.id,wk:p.d.k,m:NET.m,rd:0,c:null,p:null});pub()}
 function netTick(){if(!NET.on||!NET.room||!NET.D)return;const id=myId();if(!id)return;const os=others();
  if(NET.on==='seek'){
   const taken=os.find(p=>p.d.s==='play'&&p.d.w===id&&p.d.wk===NET.k);if(taken){made(taken);return}
   const pf=NET.pref&&os.find(p=>p.id===NET.pref);let q=null;
-  if(NET.pref){if(!pf||pf.d.s==='bye'||now()-NET.t0>60000){NET.pref=null}else if(pf.d.s==='seek')q=pf}
+  if(NET.pref){if(pf)NET.seen=now();const no=pf&&(pf.d.s==='bye'||pf.d.s==='play'&&pf.d.m!==NET.D.m||!NET.code&&pf.d.s==='seek'&&pf.d.pf!==id);
+   if(!no&&!pf&&NET.code&&now()-NET.seen>6000)NET.pref=null;else if(no||!pf&&now()-NET.seen>20000){netLost(NET.code?'친구가 나갔어요.':pf&&pf.d.s!=='bye'?'상대가 다른 사람을 찾으러 갔어요.':'상대가 나갔어요.');return}
+   if(!NET.code&&now()-NET.t0>60000){netLost('상대가 응답하지 않아요.');return}
+   if(pf&&pf.d.s==='seek')q=pf}
   if(!NET.pref){const all=[...os.filter(p=>p.d.s==='seek'&&typeof p.d.k==='string').map(p=>p.id),id].sort(),o=all[all.indexOf(id)^1];q=os.find(p=>p.id===o)||null}
   const w=q?q.id:null;if(NET.D.w!==w){NET.D.w=w;pub()}
   if(q&&q.d.w===id){made(q);return}
-  const s=(now()-NET.t0)/1000|0,n=os.filter(p=>p.d.s!=='bye').length;if(NET.code&&!NET.pref){set('mt',n?'친구가 들어왔어요':NET.host?'친구를 기다리는 중':'친구와 연결하는 중');set('mp',n?'곧 만나요!':NET.host?`${NET.said||''} 친구가 링크를 열고 도전 받기를 누르면 바로 만나요. 이 화면을 켜 두세요. ${urlOf(NET.code)}`:`친구가 게임 화면을 켜 두면 바로 시작돼요. ${s}초째`)}else set('mp',NET.pref?'상대가 다시 붙을지 고르고 있어요.':n?`지금 ${n}명이 사람과 대결 중이에요. 먼저 끝나는 사람과 바로 붙여드릴게요. ${s}초째`:`아직 기다리는 사람이 없어요. 누가 들어오면 바로 시작돼요. 친구와 붙으려면 처음으로 돌아가 친구 초대하기를 누르세요. ${s}초째`);return}
+  const s=(now()-NET.t0)/1000|0,n=os.filter(p=>p.d.s!=='bye').length;if(NET.code&&!NET.pref&&!n&&(NET.room.left||!NET.host&&s>=6)){const L=NET.room.left;set('mt',L==='away'?'친구 화면이 꺼졌어요':L==='bye'?'친구가 나갔어요':L?'친구와 연결이 끊겼어요':'친구가 아직 없어요');
+   set('mp',`${L?'친구가 게임으로 돌아오면 바로 만나요.':'친구가 게임을 닫았거나 화면을 꺼 뒀어요. 친구가 게임을 다시 열면 바로 만나요.'} ${NET.said||'친구에게 게임 화면을 켜 달라고 하세요.'} ${s}초째`);if($('go').textContent!=='친구 다시 부르기'){$('go').textContent='친구 다시 부르기';act=share}}
+  else if(NET.code&&!NET.pref){set('mt',n?'친구가 들어왔어요':NET.host?'친구를 기다리는 중':'친구와 연결하는 중');set('mp',n?'곧 만나요!':NET.host?`${NET.said||''} 친구가 링크를 열고 도전 받기를 누르면 바로 만나요. 링크를 보냈으면 이 화면으로 돌아와 켜 두세요. ${urlOf(NET.code)}`:`친구가 게임 화면을 켜 두면 바로 시작돼요. ${s}초째`)}else set('mp',NET.pref?`${NET.code?'친구':'상대'}에게 다시 붙자고 알렸어요. 받으면 바로 선수를 골라요. ${s}초째`:n?`지금 ${n}명이 사람과 대결 중이에요. 먼저 끝나는 사람과 바로 붙여드릴게요. ${s}초째`:`아직 기다리는 사람이 없어요. 누가 들어오면 바로 시작돼요. 친구와 붙으려면 처음으로 돌아가 친구 초대하기를 누르세요. ${s}초째`);return}
  const d=oppD();if(d)NET.seen=now();
  if(NET.on==='hand'){if(d&&d.s==='play'&&d.w===id&&d.m===NET.m){draft()}else if(now()-NET.hs>7000||d&&d.s==='play'&&d.w!==id)seek();return}
  if(NET.on==='draft'){draftTick(d,id);return}
- if(NET.on!=='play'||G.mode==='over')return;
- if(G.mode==='pick'&&G.wait==='pick'){const x=!d;if(x!==!!NET.gap){NET.gap=x;if(x)$('ow').textContent='상대 연결을 기다리는 중';else pickUI()}}
+ if(NET.on==='play'&&G.mode==='over'){asked(d,id);return}
+ if(NET.on!=='play')return;
+ if(G.mode==='pick'&&G.wait==='pick'){const x=!d;if(x!==!!NET.gap){NET.gap=x;if(x)$('ow').textContent=NET.room.left==='away'?'상대 화면이 꺼졌어요':'상대 연결을 기다리는 중';else pickUI()}}
  if(!d&&now()-NET.seen>20000){netLost('상대가 나갔어요.');return}
  const o=oppQ(G.q);if(d&&d.m!==NET.m){netLost(d.s==='bye'||d.s==='seek'?'상대가 나갔어요.':'상대와 연결이 어긋났어요.');return}
  if(G.wait==='pick'){
@@ -936,6 +953,7 @@ function netTick(){if(!NET.on||!NET.room||!NET.D)return;const id=myId();if(!id)r
   if(G.lock&&NET.D.c.pk&&o&&Array.isArray(o.pk)&&o.pk.length===1&&o.pk.every(x=>Number.isInteger(x)&&x>=0&&x<G.hand[1].length)&&G.hand[1].length&&G.mode==='pick'){G.pick[1]=o.pk.slice();G.wait='';go()}
   else if((G.lock||!G.hand[1].length)&&now()-NET.wait>75000)netLost('상대가 응답하지 않아요.')}}
 setInterval(netTick,300);
+let WL=null,wlb=0;setInterval(()=>{const on=NET.on&&!document.hidden;if(on&&!WL&&!wlb&&navigator.wakeLock){wlb=1;navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{WL=null})}).catch(()=>{}).finally(()=>{setTimeout(()=>{wlb=0},8000)})}else if(!NET.on&&WL){WL.release().catch(()=>{});WL=null}},2000);
 function startPv(d,id){const h=HEROES[Number.isInteger(d.h)&&d.h>=0&&d.h<HEROES.length?d.h:0];NET.seen=NET.wait=now();
  G.pv={m3:h.m3,rr:h.rr,n:clean(d.n,h.n),goal:HP0,hair:h.hair,beard:h.beard,band:h.band&&'#ffffff',no:h.no,team:'RIVAL',c:'#1b1b20',c2:'#ffffff',sc:h.sc,w:h.w,sk:h.sk,ht:h.ht,ps:h.ps,ty:h.ty,dk:h.dk,art:h.art,ey:h.ey,hang:h.hang,gog:h.gog,heal:h.heal,hc:h.hc,cuts:h.cuts,tc:h.tc,tip:'상대가 무슨 카드를 낼지 읽어보세요.'};
  G.lv=0;start(0,id<NET.opp?0:1)}
@@ -1055,7 +1073,7 @@ function hideUI(){$('qte').hidden=$('tly').hidden=$('vs').hidden=$('rw').hidden=
 /* ───────── 메뉴·입력 ───────── */
 const touch=matchMedia('(pointer:coarse)').matches;let act=()=>{},best=0;try{best=+localStorage.getItem('duel-best')||0}catch(e){}
 $('tri').innerHTML=TY.map(t=>`<div style="background:var(--${t})">${icon(ICA[t])}<span>${NA[t]}</span><small>수비 ${ND[t]}</small></div>`).join('<i>▶</i>')+'<i>↩</i>';
-function menu(t,p,go,f,home=true){hideUI();$('tri').hidden=$('cr').hidden=G.mode!=='menu';$('mt').textContent=t;$('mp').textContent=p;$('go').textContent=go;act=f;$('home').hidden=!home;$('alt').hidden=true;$('menu').hidden=false;$('hud').style.visibility='hidden';$('tools').hidden=false;$('menu').scrollTop=0;$('go').focus({preventScroll:true})}
+function menu(t,p,go,f,home=true){hideUI();$('go').classList.remove('ask');$('tri').hidden=$('cr').hidden=G.mode!=='menu';$('mt').textContent=t;$('mp').textContent=p;$('go').textContent=go;act=f;$('home').hidden=!home;$('alt').hidden=true;$('menu').hidden=false;$('hud').style.visibility='hidden';$('tools').hidden=false;$('menu').scrollTop=0;$('go').focus({preventScroll:true})}
 /* ───────── 대결 시작 VS 화면: 양쪽에서 들어와 부딪히고, 누르면 넘어간다 ───────── */
 const VT=3.2;
 function versus(){hideUI();G.mode='vs';G.vt=0;G.vh=0;stare(0);const n=G.lv,side=(k,t)=>{const p=t?foe():hero();$('v'+k+'i').src=artOf(t);$('v'+k).style.setProperty('--c',p.tc||(t?'#7a2b2b':'#2b5f8a'));set('v'+k+'n',t?foe().n:G.pv?myName():p.n);sp('v'+k+'q',p);set('v'+k+'p',POS[p.ps]);set('v'+k+'s',p.team==='RIVAL'?'도전자':`${p.team} NO.${p.no}`)};side('l',0);side('r',1);
@@ -1083,7 +1101,7 @@ const heroGo=()=>NET.on==='draft'?ready():start(0);$('hg').onclick=heroGo;$('hm'
 const DEMO=[['P','S','goal',0,0,'windmill'],['S','P','block',0,0],['F','P','goal',0,0],['F','S','block',0,0],['S','F','goal',0,0],['P','F','block',0,0],['P','S','goal',0,0,'legs']];let di=0;
 function demo(){return;me.o.g.visible=ballM.visible=true;const d=DEMO[di++%DEMO.length];G.off=0;scene(me,d[0],d[1],d[2],false,2,!!d[4],d[5])}
 function title(){leave();themeOff();document.body.classList.remove('cine');$('shout').classList.remove('on');$('lines').classList.remove('on');SL=WH=null;duck(false);crowd(0);G.demo=true;G.hot=false;G.lv=3;dress();G.mode='menu';demo();music('menu');
- menu('원 온 원',`공격과 수비를 번갈아 해요. 카드 한 장을 내고 룰렛을 멈추면 별이 많은 쪽이 상대 체력을 깎아요. 빨강은 파랑에, 파랑은 보라에, 보라는 빨강에 강해서 별 +2!${best?` 최고 기록은 ${best}명 격파예요.`:''}`,'선수 고르기',pickHero,false);if(NET.code&&!NET.host){$('go').textContent='도전 받기';act=()=>{audio();G.demo=false;seek()};set('mt','친구의 도전장!');set('mp','친구가 1대1 대결을 신청했어요. 도전 받기를 누르면 둘이 같이 선수를 고르고 시작해요.')}titleArt()}
+ menu('원 온 원',`공격과 수비를 번갈아 해요. 카드 한 장을 내고 룰렛을 멈추면 별이 많은 쪽이 상대 체력을 깎아요. 빨강은 파랑에, 파랑은 보라에, 보라는 빨강에 강해서 별 +2!${best?` 최고 기록은 ${best}명 격파예요.`:''}`,'선수 고르기',pickHero,false);if(NET.code&&!NET.host){$('go').textContent='도전 받기';act=()=>{audio();G.demo=false;seek()};set('mt','친구의 도전장!');invite()}titleArt()}
 function over(){G.mode='over';const w=G.score[0]>G.score[1],s=w?`체력 ${hp(0)} 남기고 이겼어요`:`상대 체력이 ${hp(1)} 남았어요`;stare(w?0:1);P[w?0:1].pose='roar';P[w?1:0].pose='sad';music(w?'win':'menu');theme(w?0:1);voice('mc',w?'win':'lose',.1);voice(w?0:1,'win',.95);if(w){SFX.cheer();SFX.good()}else SFX.aww();SFX.horn();
  if(G.pv){const o=NET.opp;menu(w?'이겼다!':'졌다!',`${s}. 상대는 ${foe().n}`,'같은 상대와 다시',()=>seek(o));alt(NET.code?'아무나와 붙기':'다른 상대 찾기',()=>{leave();toLobby();seek()});still(w);return}
  if(w){best=max(best,G.lv+1);try{localStorage.setItem('duel-best',best)}catch(e){}const n=G.lv+1;if(n<FOES.length)menu(`${foe().n} 격파!`,`${s}. 다음은 ${FOES[n].n}, 체력은 ${FOES[n].goal*10}이에요. ${FOES[n].tip}`,'보상 뽑기',()=>reward(n));else menu('전설이 됐다!',`${s}. 네 명을 모두 꺾었어요.`,'다른 선수로 다시',pickHero)}
@@ -1118,7 +1136,7 @@ function tick(dt){let sd=dt;
  if(G.mode!=='pause'&&!G.nd)draw(G.scene?max(sd,dt*.12):dt)}
 function hold(){const a=P[G.off];[B.x,B.y,B.z]=G.mode==='over'&&a.pose!=='hold'?[1.6,.135,7]:(()=>{const l=handPos(a,'al'),r=handPos(a,'ar');return[(l[0]+r[0])/2+sin(a.f)*.05,(l[1]+r[1])/2-.05,(l[2]+r[2])/2+cos(a.f)*.05]})()}
 function frame(t){if(!live)return;requestAnimationFrame(frame);const dt=min(.05,(t-last)/1000||0);last=t;tick(dt)}
-function boot(d){title();if(window.claude?.use)netInit();if(d&&d.score){G.hero=d.hero||0;start(d.lv);G.score=d.score;G.q=d.q;G.first=d.first;quarter();pause()}requestAnimationFrame(frame)}
+function boot(d){try{NET.host=!!NET.code&&sessionStorage.getItem('duel-host')===NET.code}catch(e){}title();if(window.claude?.use)netInit();if(d&&d.score){G.hero=d.hero||0;start(d.lv);G.score=d.score;G.q=d.q;G.first=d.first;quarter();pause()}requestAnimationFrame(frame)}
 addEventListener('pointerdown',()=>{if(!ac){audio()}},{once:true});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>G.demo||G.pv||!['pick','reveal','scene','pause'].includes(G.mode)?{}:{hero:G.hero,lv:G.lv,score:G.score,q:G.q,first:G.first});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});

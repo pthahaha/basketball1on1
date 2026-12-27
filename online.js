@@ -19,17 +19,18 @@ function link(url,topic,hi,got){let w=null,buf=new Uint8Array(0),up=false,dead=f
     else if(h>>4===3&&n>2){const t=p[0]*256+p[1],q=(h>>1&3)?2:0;if(p.length-t<6000)got(td.decode(p.slice(2,2+t)),td.decode(p.slice(2+t+q)))}}}}
  open();
  return{get up(){return up},send(t,s){if(up)try{w.send(pkt(0x30,[...str(t),...te.encode(s)]))}catch(e){}},poke(){if(!w&&!dead){clearTimeout(tm);wait=1000;open()}else if(w&&up&&Date.now()-last>25000)again()},close(){dead=true;clearTimeout(tm);shut()}}}
-function join(name){const id=rid(12),topic=ROOT+name,st=new Map(),H=[];let mine={},seq=0,byeT=0;
- const fire=()=>H.forEach(f=>f()),say=()=>{const s=JSON.stringify({n:++seq,d:mine.d||null});ls.forEach(l=>l.send(topic+'/'+id,s))};
+function join(name){const id=rid(12),topic=ROOT+name,st=new Map(),H=[];let mine={},seq=0,byeT=0,left='';const T0=4500,quiet=v=>v.aw&&Date.now()-v.t>T0; // 화면을 끈 채 소식이 끊긴 상대
+ const fire=()=>H.forEach(f=>f()),say=()=>{const s=JSON.stringify({n:++seq,d:mine.d||null,aw:document.visibilityState==='hidden'?1:0});ls.forEach(l=>l.send(topic+'/'+id,s))};
  const got=(t,s)=>{const p=t.slice(topic.length+1);if(!t.startsWith(topic+'/')||p===id||!/^[a-z0-9]{12}$/.test(p))return;let m;try{m=JSON.parse(s)}catch(e){return}
   if(!m||!Number.isInteger(m.n))return;const o=st.get(p);if(o&&o.n>=m.n)return;if(!o&&st.size>200)return;const d=m.d&&typeof m.d==='object'&&!Array.isArray(m.d)?m.d:null;
-  st.set(p,{n:m.n,t:Date.now(),d});if(!o&&d&&mine.d)setTimeout(say,Math.random()*250);fire()};
+  st.set(p,{n:m.n,t:Date.now(),d,aw:m.aw===1});if(!d||d.s==='bye')left='bye';if(!o&&d&&mine.d)setTimeout(say,Math.random()*250);fire()};
  const ls=URLS.map(u=>link(u,topic,()=>{if(mine.d)say();fire()},got));
- const beat=setInterval(()=>{if(mine.d)say();const T=Date.now();for(const[k,v]of st)if(T-v.t>(v.d?9000:60000)){st.delete(k);fire()}},2000);
- const wake=()=>{if(document.visibilityState==='visible'){ls.forEach(l=>l.poke());if(mine.d)say()}},gone=()=>{if(mine.d){const d=mine.d;mine.d={v:d.v,s:'bye'};say();mine.d=d}};
+ const beat=setInterval(()=>{if(mine.d)say();const T=Date.now();for(const[k,v]of st)if(T-v.t>(v.d?9000:60000)){if(v.d&&v.d.s!=='bye')left=v.aw?'away':'lost';st.delete(k);fire()}},2000);
+ const wake=()=>{if(document.visibilityState==='visible'){ls.forEach(l=>l.poke());if(mine.d)say()}else if(mine.d)say()},gone=()=>{if(mine.d){const d=mine.d;mine.d={v:d.v,s:'bye'};say();mine.d=d}};
  document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pagehide',gone);
- return{name,peers:()=>[{peer:id,sameTab:true,kind:'viewer',presence:mine},...[...st].filter(([,v])=>v.d).map(([k,v])=>({peer:k,sameTab:false,kind:'viewer',presence:{d:v.d}}))],
+ return{name,peers:()=>[{peer:id,sameTab:true,kind:'viewer',presence:mine},...[...st].filter(([,v])=>v.d&&!quiet(v)).map(([k,v])=>({peer:k,sameTab:false,kind:'viewer',presence:{d:v.d}}))],
   // 나갈 때는 '나갔다'를 잠깐 알려 상대가 바로 알게 한다
   presence:async p=>{clearTimeout(byeT);if(p.d){mine={d:p.d};say()}else if(mine.d){mine={d:{v:mine.d.v,s:'bye'}};say();byeT=setTimeout(()=>{mine={};say()},4000)}},
-  onPeers(f){H.push(f)},get up(){return ls.some(l=>l.up)},get ups(){return ls.map(l=>l.up)},close(){gone();clearInterval(beat);clearTimeout(byeT);document.removeEventListener('visibilitychange',wake);removeEventListener('online',wake);removeEventListener('pagehide',gone);setTimeout(()=>ls.forEach(l=>l.close()),300)}}}
+  // 마지막으로 있던 상대가 왜 없어졌나: away(화면 끔), lost(끊김), bye(나감)
+  get left(){for(const v of st.values())if(v.d&&quiet(v))return'away';return left},onPeers(f){H.push(f)},get up(){return ls.some(l=>l.up)},get ups(){return ls.map(l=>l.up)},close(){gone();clearInterval(beat);clearTimeout(byeT);document.removeEventListener('visibilitychange',wake);removeEventListener('online',wake);removeEventListener('pagehide',gone);setTimeout(()=>ls.forEach(l=>l.close()),300)}}}
 return{join,rid}})();
