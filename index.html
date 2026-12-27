@@ -20,7 +20,7 @@ b,h1,.big{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-wei
 kbd{font:600 14px/1 "IBM Plex Sans KR",sans-serif;background:var(--paper);color:var(--deep);border-radius:5px;padding:6px 8px;display:inline-block}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}}
-#paper{display:none}.card{position:relative}.rx{position:absolute;z-index:2;right:0;top:0;background:#ffd23c;color:#16151c;font-size:12px;line-height:1;font-weight:700;font-style:normal;padding:4px 6px;border-radius:0 8px 0 9px;white-space:nowrap}</style>
+#paper{display:none}</style>
 </head>
 <body>
 <canvas id="cv" aria-label="1대1 농구 승부 장면"></canvas><div id="cm" hidden></div><div id="ill" hidden><img alt=""></div><div id="paper"></div><div id="rw" hidden></div><div id="tri3" role="img" aria-label="빨간 카드는 파란 카드에, 파란 카드는 보라 카드에, 보라 카드는 빨간 카드에 강함" hidden><svg viewBox="0 0 100 92"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.200" markerHeight="4.200" orient="auto"><path d="M1 1L7 5L1 9" fill="none" stroke="#fff8ea" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g stroke="#fff8ea" stroke-width="4.500" stroke-linecap="round"><path d="M60 33L73 56" marker-end="url(#ah)"/><path d="M64 76L38 76" marker-end="url(#ah)"/><path d="M27 56L40 33" marker-end="url(#ah)"/></g><g stroke="#fff8ea" stroke-width="3"><circle cx="50" cy="16" r="13.500" style="fill:var(--P)"/><circle cx="83" cy="75" r="13.500" style="fill:var(--S)"/><circle cx="17" cy="75" r="13.500" style="fill:var(--F)"/></g></svg></div><div id="vs" hidden><div class="vp" id="vl"><img id="vli" alt=""></div><div class="vp" id="vr"><img id="vri" alt=""></div><p class="vn" id="vlb"><small id="vls"></small><span id="vln"></span><u class="ps" id="vlq"></u><em id="vlp"></em></p><p class="vn" id="vrb"><small id="vrs"></small><u class="ps" id="vrq"></u><span id="vrn"></span><em id="vrp"></em></p><div id="vx">VS</div><div id="vh"><p id="vt"></p><p id="vg"></p></div><ol id="vd"></ol></div><div id="qte" hidden><div><span id="qa"></span><span id="qr"></span><div id="qt"><p id="qx"></p><p id="qs"></p></div></div></div><div id="tly" hidden></div><div id="lines"></div>
@@ -767,7 +767,7 @@ F:BL(43,20,13)+`<g transform="rotate(38 24 44) translate(-6 14) scale(.86)">${HA
 const icon=a=>`<svg viewBox="0 0 64 64" aria-hidden="true">${a}</svg>`,ic=(t,k=0)=>icon((isA(k)?ICA:ICD)[t]);
 const SLOT='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="12" width="48" height="42" rx="7" fill="#c8281e"/><rect x="10" y="20" width="38" height="20" rx="3" fill="#fff8ea"/><path d="M22.500 20v20M35.500 20v20" stroke="#c8281e" stroke-width="2"/><g fill="none" stroke="#c8281e" stroke-width="3"><path d="M12.500 25h7l-4 11M25.500 25h7l-4 11M38.500 25h7l-4 11"/></g><path d="M53 34h5V16" stroke="#5a1d00" stroke-width="4" fill="none"/><circle cx="58" cy="13" r="5" fill="#fff8ea"/><rect x="16" y="45" width="26" height="4" rx="2" fill="#ffe27a"/></svg>';
 /* 카드 {t:종류, s:별(룰렛으로 정해짐)} / {t:'J'} = 대박. 손패는 늘 파워·스피드·페이크 한 장씩, 가끔 대박이 한 장 더 붙는다 */
-function deal(i){const h=G.hand[i]||[],nw=!h.length;if(!i)G.nw=nw;if(nw){const J=rnd()<(i?.25:G.hero===3?.8:.5)||!i&&G.dry>0;if(!i)G.dry=J?0:1;G.hand[i]=[...TY.map(t=>({t})),{t:J?'J':TY[rnd()*3|0],x:1}]}return G.hand[i].some(c=>c.t==='J')}
+function deal(i){const h=G.hand[i]||[],nw=!h.length;if(!i)G.nw=nw;if(nw){const J=rnd()<(i?.25:G.hero===3?.8:.5)||!i&&G.dry>0;if(!i)G.dry=J?0:1;const n=J?2:3;let a;do a=Array.from({length:n},()=>TY[rnd()*3|0]);while(!J&&new Set(a).size<2);a.sort((x,y)=>TY.indexOf(x)-TY.indexOf(y));if(J)a.push('J');G.hand[i]=a.map(t=>({t}))}return G.hand[i].some(c=>c.t==='J')}
 /* 승부: 별 + 상극 2. 상대가 황금(★5)이면 상극 보너스는 사라진다. 대박(w)은 무엇이든 이긴다 */
 const plus=(x,y)=>BEATS[x.t]===y.t&&(y.s||0)<5?2:0,sum=(x,y)=>(x.s||0)+plus(x,y)+(x.s&&G.sf&&G.sf[x.k]?1:0);
 const POS={C:'수비 성공하면 데미지 +10',PF:'비기면 이겨요',SF:'체력이 밀리면 별 +1',SG:'슛 넣으면 데미지 +10',PG:'게이지 1칸 채우고 시작'},PS=k=>(k?foe():hero()).ps;
@@ -778,8 +778,8 @@ const JD=[0,7,9],points=(a,d,r)=>{const w=r==='goal'?a:r==='block'?d:null;if(!w)
 const mine0=()=>atk(0)===0;
 // 상대는 자기가 좋아하는 종류를 자주 내고, 똑똑할수록 내가 자주 낸 카드를 노린다
 function aiPick(){const h=G.hand[1],j=h.findIndex(c=>c.t==='J');if(j>=0&&rnd()<.6)return[j];const N=h.map((c,i)=>i).filter(i=>i!==j);if(!N.length)return[j];
- // 똑똑한 상대는 지금까지 나온 카드를 세어서 내게 남은 것에 강한 카드를 낸다(내 손패를 엿보지는 않는다)
- if(rnd()<foe().wit*.6){const left=TY.filter(t=>!(G.sn||[]).includes(t)),v=i=>left.reduce((a,t)=>a+(BEATS[h[i].t]===t)-(BEATS[t]===h[i].t),0),m=max(...N.map(v)),B=N.filter(i=>v(i)===m);return[B[rnd()*B.length|0]]}
+ // 똑똑한 상대는 내가 최근에 자주 낸 카드에 강한 카드를 낸다(내 손패를 엿보지는 않는다)
+ if(rnd()<foe().wit*.6){const L_=(G.hist||[]).slice(-5),left=L_.length?L_:TY,v=i=>left.reduce((a,t)=>a+(BEATS[h[i].t]===t)-(BEATS[t]===h[i].t),0),m=max(...N.map(v)),B=N.filter(i=>v(i)===m);return[B[rnd()*B.length|0]]}
  const w=N.map(i=>foe().deck[TY.indexOf(h[i].t)]||1);let x=rnd()*w.reduce((a,b)=>a+b);return[N[max(0,w.findIndex(v=>(x-=v)<0))]]}
 function quarter(){G.mode='pick';G.bout=0;G.lock=G.ol=false;G.wait='';G.pick=[[],[]];
  if(G.q===1){G.gz=[0,1].map(k=>PS(k)==='PG'?1:0);G.hand=[[],[]];G.hist=[];G.last=null}
@@ -794,8 +794,8 @@ function pickUI(fresh){const M=G.hand[0],pk=G.pick[0],A=mine0();
  set('pt',G.lock?'상대를 기다리는 중':A?'내 공격! 한 장을 내세요':'내 수비! 한 장을 내세요');$('pt').className=A?'a':'d';
  const hs=G.gz[0]>=GF?'<p class="hs">필살기 준비 완료! 이번 룰렛은 ★3부터 나와요</p>':G.gz[1]>=GF?'<p class="hs o">상대의 필살기가 준비됐어요!</p>':G.streak[0]>=2?'<p class="hs">불붙었다! 이번에 이기면 데미지 +10</p>':G.streak[1]>=2?'<p class="hs o">상대가 불붙었어요. 이번에 끊으세요!</p>':'';
  const sd=k=>{const n=G.gz[k],p=k?foe():hero(),w=weak(k);return`<div class="bp ${k?'':'me'} ${w?'wkb':''}"><span class="av">${face2(k)}</span><span class="nl"><b class="nm">${esc(k?foe().n:G.pv?myName():p.n)}</b>${ps(p)}</span><b class="hn">${hp(k)}</b>${hbar(k,hp(k),0)}<span class="gz ${n>=GF?'full':''}">${n>=GF?'필살기 룰렛! ★3~5':'<b>필살기</b>'+Array.from({length:GF},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`};
- $('slots').innerHTML=`<div class="how"><div class="bs">${sd(1)}${sd(0)}</div><p class="tip">${(n=>n<4?`남은 카드 ${n}장, 다 쓰면 새로 4장`:G.q>1?'카드 4장을 새로 받았어요!':'상대 카드에 강하면 별 +2')(M.length)}</p>${hs}</div>`;
- $('hand').className=M.length>3?'four':'';$('hand').innerHTML=M.map((c,i)=>`<button class="card ${c.t==='J'?'jack':''} ${i===G.cur&&!touch?'cur':''} ${pk.length?(pk[0]===i?'sel':'used'):''} ${fresh===-1||fresh===i?'deal':''}" style="animation-delay:${fresh===-1?i*.07:.1}s" data-i="${i}">${c.t==='J'?face(c):`<span class="in" style="background:var(--${c.t})">${ic(c.t)}<b>${nm(c.t)}</b><em class="od">${nm(BEATS[c.t],1)}에 강함</em></span>`}${c.x?'<i class="rx">랜덤</i>':''}</button>`).join('');
+ $('slots').innerHTML=`<div class="how"><div class="bs">${sd(1)}${sd(0)}</div><p class="tip">${(n=>n<3?`남은 카드 ${n}장, 다 쓰면 새로 3장`:G.q>1?'카드 3장을 새로 받았어요!':'상대 카드에 강하면 별 +2')(M.length)}</p>${hs}</div>`;
+ $('hand').className=M.length>3?'four':'';$('hand').innerHTML=M.map((c,i)=>`<button class="card ${c.t==='J'?'jack':''} ${i===G.cur&&!touch?'cur':''} ${pk.length?(pk[0]===i?'sel':'used'):''} ${fresh===-1||fresh===i?'deal':''}" style="animation-delay:${fresh===-1?i*.07:.1}s" data-i="${i}">${c.t==='J'?face(c):`<span class="in" style="background:var(--${c.t})">${ic(c.t)}<b>${nm(c.t)}</b><em class="od">${nm(BEATS[c.t],1)}에 강함</em></span>`}</button>`).join('');
  $('hand').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.cur=+b.dataset.i;toggle(G.cur)})}
 function toggle(i){if(G.mode!=='pick'||i==null||G.lock||G.pick[0].length||G.pv&&!G.hand[1].length)return;G.pick[0]=[i];SFX.card();if(G.hand[0][i].t==='J')SFX.good();fight()}
 function fight(){if(G.mode!=='pick'||!G.pick[0].length||G.lock)return;G.lock=true;pickUI();if(G.pv){NET.wait=now();NET.D.c.lk=1;pub();SFX.lock();netTick();return}go()}
@@ -884,7 +884,7 @@ function netInit(){return NET.ready??=(async()=>{try{const u=window.claude?.use;
 const pub=()=>{NET.room&&NET.room.presence({d:JSON.parse(JSON.stringify(NET.D))}).catch(()=>{})};
 const others=()=>NET.room?NET.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.d&&p.presence.d.v===9).map(p=>({id:p.peer,d:p.presence.d})):[];
 const myId=()=>NET.room?.peers().find(p=>p.sameTab)?.peer;
-const enc=h=>h.map(c=>c.t),dec=a=>Array.isArray(a)&&/^(?=.)P?S?F?[PSFJ]?$/.test(a.join(""))?a.map(x=>({t:x})):null;
+const enc=h=>h.map(c=>c.t),dec=a=>Array.isArray(a)&&/^[PSF]{0,3}J?$/.test(a.join(""))?a.map(x=>({t:x})):null;
 async function seek(pref=null){themeOff();NET.pref=pref;NET.on='seek';NET.t0=now();G.pv=null;G.mode='match';G.scene=null;SL=WH=null;document.body.classList.remove('cine');duck(false);music('pick');showHero(G.hero,true);
  menu('상대 찾는 중',pref?'같은 상대에게 다시 붙자고 했어요.':'연결하고 있어요.','기다리지 않고 AI와 하기',()=>{leave();start(0)});$('tri').hidden=$('cr').hidden=true;
  const r=await netInit();if(NET.on!=='seek')return;
