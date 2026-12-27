@@ -229,7 +229,7 @@ body:has(#ill.sht:not([hidden])) #lines{opacity:.22!important}
 <div id="menu"><div id="box"><h1 id="mt"></h1><p id="mp"></p><div id="tri"></div><button id="go"></button><button id="alt" hidden>다른 상대 찾기</button><button id="home">처음으로</button><p id="cr">선수 목소리는 AI 음성이에요 (Supertonic 3)</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="player.js"></script>
-<script src="body_seoar.js?v=19"></script><script src="body_woojin.js?v=19"></script><script src="body_baramr.js?v=19"></script><script src="body_dozer.js?v=19"></script><script src="body_dev.js?v=19"></script><script src="body_bolt.js?v=19"></script>
+<script src="body_seoar.js?v=19"></script><script src="body_woojin.js?v=19"></script><script src="body_baramr.js?v=19"></script><script src="body_dozer.js?v=19"></script><script src="body_dev.js?v=19"></script><script src="body_bolt.js?v=19"></script><script src="body_king.js?v=19"></script>
 <script>
 {
 'use strict';
@@ -512,14 +512,14 @@ const basis=(x,d)=>{vY.copy(d).negate();vZ.crossVectors(x,vY).normalize();return
 function reach(p,s,t){const o=p.o,w=clamp(t[3]??1);if(w<=0)return;const S=o.inn.worldToLocal(o.b[bi('upperarm_'+s)].getWorldPosition(vA)).clone(),T=o.inn.worldToLocal(vB.set(t[0],t[1],t[2])).clone(),L1=.251,L2=.243+.13,d=T.clone().sub(S),D_=clamp(d.length(),.16,L1+L2-.004);d.normalize();const sd=s==='l'?1:-1,pole=vC.set(sd*.55,-.75,-.55);pole.addScaledVector(d,-pole.dot(d)).normalize();const ca=clamp((L1*L1+D_*D_-L2*L2)/(2*L1*D_),-1,1),sa=sqrt(1-ca*ca),d1=d.clone().multiplyScalar(ca).addScaledVector(pole,sa).normalize(),E=S.clone().addScaledVector(d1,L1),d2=S.clone().addScaledVector(d,D_).sub(E).normalize();vX.crossVectors(d1,d2);if(vX.lengthSq()<1e-6)vX.crossVectors(d1,pole);vX.normalize().negate();
  const qu=basis(vX,d1).multiply(AL[s]),ql=basis(vX,d2).multiply(AL[s]);DQ['upperarm_'+s].slerp(qu,w);DQ['lowerarm_'+s].slerp(ql,w);DQ['hand_'+s].slerp(ql,w)}
 /* 포니테일: 머리를 따라가되 늦게 오고 흔들린다 */
-const tA=new THREE.Vector3(),tB=new THREE.Vector3(),tC=new THREE.Vector3(),tQ=new THREE.Quaternion(),tP=new THREE.Quaternion();
+const tV=new THREE.Vector3(),tM=new THREE.Matrix4(),tN=new THREE.Matrix4(),tA=new THREE.Vector3(),tB=new THREE.Vector3(),tC=new THREE.Vector3(),tQ=new THREE.Quaternion(),tP=new THREE.Quaternion();
 function swing(o){const t=o.b3&&o.b3.t;if(!t)return;t.b.forEach(b=>b.quaternion.copy(b.userData.r));o.g.updateMatrixWorld(true);
  const R=t.b.map((b,i)=>b.localToWorld(new THREE.Vector3().subVectors(t.T[i+1],t.T[i])));
  if(!t.q||t.q[0].distanceTo(R[0])>1){t.q=R.map(v=>v.clone());t.v=R.map(()=>new THREE.Vector3())}
- let par=t.b[0].getWorldPosition(new THREE.Vector3());
+ let par=t.b[0].getWorldPosition(new THREE.Vector3());{const k=bi('spine_03');tM.copy(o.b[k].matrixWorld).multiply(tN.copy(RM[k]).invert());tN.copy(tM).invert()}
  R.forEach((r,i)=>{const b=t.b[i],from=b.getWorldPosition(tA),len=tB.subVectors(r,i?R[i-1]:from).length(),k=[.075,.05,.035][i];
   t.v[i].multiplyScalar(.87).addScaledVector(tC.subVectors(r,t.q[i]),k);t.v[i].y-=.0006;t.q[i].add(t.v[i]);
-  const d=tC.subVectors(t.q[i],par).normalize(),rd=tB.subVectors(r,i?R[i-1]:from).normalize(),an=d.angleTo(rd),mx=.75+.15*i;if(an>mx)d.lerp(rd,1-mx/an).normalize();t.q[i].copy(par).addScaledVector(d,len);
+  const d=tC.subVectors(t.q[i],par).normalize(),rd=tB.subVectors(r,i?R[i-1]:from).normalize(),an=d.angleTo(rd),mx=.75+.15*i;if(an>mx)d.lerp(rd,1-mx/an).normalize();t.q[i].copy(par).addScaledVector(d,len);for(let n=0;n<3;n++){tV.copy(t.q[i]).applyMatrix4(tN);const y=tV.y,s=y>1.62||y<1||abs(tV.x)>.24?0:y>1.5?lerp(.105,.075,clamp((y-1.5)/.06)):y>1.36?lerp(.152,.105,(y-1.36)/.14):.155,L=s?max(-s-[.055,.045,.028][i],t.T[i+1].z-.03):9;if(tV.z<=L)break;tV.z=L;t.q[i].copy(tV.applyMatrix4(tM));d.subVectors(t.q[i],par).normalize();t.q[i].copy(par).addScaledVector(d,len)}
   b.parent.updateWorldMatrix(true,true);b.getWorldQuaternion(tQ);const rest=tB.subVectors(t.T[i+1],t.T[i]).normalize().applyQuaternion(tQ),tw=tP.setFromUnitVectors(rest,d),pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(pq.clone().invert().multiply(tw).multiply(tQ));b.updateMatrixWorld(true);par=t.q[i]})}
 /* 어깨: 몸에 맞는 자리에서 팔꿈치를 향해 돌고, 중간 관절이 반만 따라 돈다 */
 const hA=new THREE.Vector3(),hB=new THREE.Vector3(),hQ=new THREE.Quaternion();
@@ -751,8 +751,8 @@ const HEROES=[
 const G={hero:5,mode:'menu',lv:0,score:[0,0],t:0,q:1,bout:0,first:0,off:0,hand:[[],[]],pick:[[],[]],peek:0,streak:[0,0],hot:false,scene:null,demo:true,dry:0};
 const me=P[0],op=P[1],foe=()=>G.pv||FOES[G.lv],LAB=['첫 번째','두 번째','세 번째'],atk=i=>(G.first+i)%2; // atk=공격하는 쪽(0=나)
 const hero=()=>HEROES[G.hero];
-const SPD=[1.15,1.5,1.8,2.1],QN=[1,.9,.8,.7],EZ=[.1],HP0=12,FHP=[13,15,16,17];FHP.forEach((g,i)=>FOES[i].goal=g);['SG','PF','PG','SF'].forEach((p,i)=>FOES[i].ps=p);['신우진','마철웅','차도현','백이현'].forEach((n,i)=>FOES[i].n=n);FOES[0].tip='첫 상대로 딱 좋아요.';FOES[1].tip='이제 조금 어려워져요.';FOES[3].tip='마지막 상대예요. 방심하지 마세요!';FOES[2].tip='꽤 까다로운 상대예요.';
-function dress(){const f=foe(),h=hero();wear(op.o,{...f,m3:({신우진:'woojin',마철웅:'dozer',차도현:'bolt'})[f.n]||'',...(uC.value&&f.tc?{c:'#ffffff',c2:'#16151c'}:{}),bn:f.n});op.sc=f.sc;wear(me.o,{...h,bn:myName()});me.sc=h.sc;set('nm',f.n);set('mn',myName())}
+const SPD=[1.15,1.5,1.8,2.1],QN=[1,.9,.8,.7],EZ=[.1],HP0=12,FHP=[13,15,16,17];FHP.forEach((g,i)=>FOES[i].goal=g);['SG','C','PG','SF'].forEach((p,i)=>FOES[i].ps=p);['신우진','마철웅','차도현','백이현'].forEach((n,i)=>FOES[i].n=n);FOES[0].tip='첫 상대로 딱 좋아요.';FOES[1].tip='이제 조금 어려워져요.';FOES[3].tip='마지막 상대예요. 방심하지 마세요!';FOES[2].tip='꽤 까다로운 상대예요.';
+function dress(){const f=foe(),h=hero();wear(op.o,{...f,m3:({신우진:'woojin',마철웅:'dozer',차도현:'bolt',백이현:'king'})[f.n]||'',...(uC.value&&f.tc?{c:'#ffffff',c2:'#16151c'}:{}),bn:f.n});op.sc=f.sc;wear(me.o,{...h,bn:myName()});me.sc=h.sc;set('nm',f.n);set('mn',myName())}
 /* 카드 {t:종류, s:별} / {t:'J'} = 대박 */
 /* 승부: 상극 → 같은 종류면 별. 대박(w)은 무엇이든 이긴다 */
 // 공격: 컷인 > 압박, 슛 > 스틸, 페이크 > 블락 / 수비: 블락 > 슛, 압박 > 페이크, 스틸 > 컷인
