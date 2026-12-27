@@ -35,6 +35,7 @@ python3 -m http.server 8000
 
 - three.js r128 (MIT)
 - 인체 모델: Quaternius Universal Base Characters (CC0)
+- 실사 선수 몸: MakeHuman 기본 메시 (CC0), 사진은 이미지 생성 AI로 제작 (실존 인물이 아닙니다)
 - 캐릭터 그림: 이미지 생성 AI로 제작
 - 선수 목소리: AI 음성 (Supertonic 3으로 생성)
 - 음악: 직접 작곡, 악기 소리는 FluidR3 GM 사운드폰트 (MIT, Copyright (c) 2000-2002, 2008 Frank Wen)
