@@ -854,7 +854,7 @@ const TAU_=Math.PI*2;
 function wheelSvg(w){const xy=a=>[50+46*sin(a*TAU_),50-46*cos(a*TAU_)];let a=0;return w.S.map(([s,n])=>{const u=a,v=a+=n/100,[x,y]=xy(u),[X,Y]=xy(v),m=(u+v)/2,o=w.ok?w.ok[s-1]:1;return`<path d="M50 50L${x} ${y}A46 46 0 0 1 ${X} ${Y}z" fill="${WC[s]}" stroke="#16151c" stroke-width="1.300" opacity="${o<0?.34:1}"/><g transform="translate(${50+33*sin(m*TAU_)} ${50-33*cos(m*TAU_)}) rotate(${m*360})"><text text-anchor="middle" y="1" font-size="${s>=5?9.500:12}" font-weight="700" fill="${s>=5?'#5a1d00':'#fff'}">${s}</text><text text-anchor="middle" y="8" font-size="6.500" fill="${s>=5?'#5a1d00':'#ffe27a'}">★</text></g>`}).join('')+'<circle cx="50" cy="50" r="46" fill="none" stroke="#fff8ea" stroke-width="2.500"/><circle cx="50" cy="50" r="9" fill="#16151c" stroke="#fff8ea" stroke-width="2"/>'}
 function wheelDraw(w){$('wd'+w.k).innerHTML=wheelSvg(w)}
 function wheel(ks){const u=[0,1].map(k=>ks.includes(k)&&G.gz[k]>=GF);WH={t:0,W:[null,null]};G.ok=null;
- for(const k of ks){const h=k?foe():hero();if(u[k]){G.gz[k]=0;voice(k,'ult',k&&u[0]?.9:.1);if(!k||!u[0])theme(k)}WH.W[k]={k,S:upg(u[k]?ULT:slices(h.ty&&h.ty===G.c[k].t),upOf(k)),p:rnd(),v:k?1.25:G.pv?1.02:SPD[G.lv],t:0,tap:0,ok:null,li:-1}}
+ for(const k of ks){const h=k?foe():hero();if(u[k]){G.gz[k]=0;voice(k,'ult',k&&u[0]?.9:.1);if(!k||!u[0])theme(k)}WH.W[k]={k,S:upg(u[k]?ULT:slices(h.ty&&h.ty===G.c[k].t),upOf(k)),p:rnd(),v:k?1.25:G.pv?.8+rnd()*.9:SPD[G.lv]*(.75+rnd()*.55),t:0,tap:0,ok:null,li:-1}}
  if(u[0]||u[1]){hud();SFX.jackpot();flash(.6);quake(.3)}
  const msg=ks.includes(0)&&!ks.includes(1)?advice():'';if(msg)WH.W[0].ok=G.ok;
  for(const k of[0,1]){const e=$('w'+k),w=WH.W[k];e.className=(k?'o':'m')+(u[k]?' ult':'')+(w?'':' off');if(w){wheelDraw(w);spinTo(w)}set('ws'+k,k?foe().n:touch?'눌러서 멈춰!':'Space로 멈춰!')}
@@ -867,7 +867,7 @@ function wheelLand(w){const m=WH.W[0],o=WH.W[1],s=landed(w.S,w.p),c=G.c[w.k];con
  if(w.k){if(m&&!m.end){const g=advice();if(!m.tap){m.ok=G.ok;wheelDraw(m)}set('rt',(s>=5?'상대가 황금 별! ':'')+g)}if(s<5)(s<3?SFX.good:SFX.no)()}
  else{const r=G.ok?G.ok[s-1]:null;set('rt',s>=5?`황금 별 ${s}!!`:r==null?`★${s}! 상대는?`:r>0?'해냈다!':r===0?'동점!':'아깝다...');if(s<5)((r==null?s>=3:r>0)?SFX.good:SFX.no)()}}
 function wheelStep(dt){const W=WH.W.filter(Boolean);for(const w of W){w.t+=dt;if(!w.tap){w.p=(w.p+dt*w.v)%1;
-   if(w.k&&G.pv){const v=oppQ(G.q)?.sl?.['w'+G.rd];if(Number.isInteger(v)&&v>=0&&v<1000&&w.t>.4)tap(v/1000,1);else if(w.t>28){netLost('상대가 응답하지 않아요.');return}}else if(w.k){if(w.t>.35)tap(undefined,1)}else if(w.t>6)tap()}
+   if(w.k&&G.pv){const v=oppQ(G.q)?.sl?.['w'+G.rd];if(Number.isInteger(v)&&v>=0&&v<1000&&w.t>.4)tap(v/1000,1);else if(w.t>(NET.gone?2:28)){netLost(NET.gone||'상대가 응답하지 않아요.');return}}else if(w.k){if(w.t>.35)tap(undefined,1)}else if(w.t>6)tap()}
   else if(w.t<w.T){const u=w.t/w.T;w.p=(w.from+w.go*(1-(1-u)**2))%1}
   else if(!w.end){w.p=w.e;wheelLand(w)}
   const i=landedI(w.S,w.p);if(i!==w.li){w.li=i;if(!w.k||!WH.W[0]||WH.W[0].end)SFX.tick()}spinTo(w)}
@@ -920,10 +920,10 @@ async function seek(pref=null){themeOff();NET.pref=pref;NET.on='seek';NET.t0=now
  const r=await netInit();if(NET.on!=='seek')return;
  if(!r){NET.on='';menu('연결할 수 없어요','대결 서버에 연결하지 못했어요. 인터넷 연결을 확인하거나 다른 와이파이, 데이터로 다시 해보세요.','다시 연결',()=>seek());alt('AI와 하기',()=>{leave();start(0)});return}
  NET.k=Math.random().toString(36).slice(2,10);NET.D={...(NET.D||{}),v:10,n:myName(),h:G.hero,s:'seek',rd:0,w:null,pf:pref||null,k:NET.k};pub();netTick()}
-function leave(){if(NET.on||NET.D){NET.on='';NET.D=null;NET.opp=null;NET.ask=0;NET.gap=false;NET.room?.presence({d:null}).catch(()=>{})}G.pv=null}
+function leave(){if(NET.on||NET.D){NET.on='';NET.D=null;NET.opp=NET.last=null;NET.gone='';NET.ask=0;NET.gap=false;NET.room?.presence({d:null}).catch(()=>{})}G.pv=null}
 function netLost(msg){if(!NET.on)return;const cut_=NET.room&&NET.room.up===false,w=G.mode!=='over'&&NET.on==='play'&&!cut_;if(cut_)msg='내 인터넷이나 대결 서버 연결이 끊겨서 경기를 끝냈어요.';leave();SL=WH=null;G.scene=null;G.hot=false;document.body.classList.remove('cine');duck(false);stare(0);themeOff();G.mode='over';me.pose='roar';op.pose='stand';music('win');menu(w?'기권승!':'매칭 종료',msg,NET.code?'친구 다시 기다리기':'다른 상대 찾기',()=>seek());if(NET.code)alt('아무나와 바로 붙기',()=>{toLobby();seek()})}
-const oppD=()=>{const p=others().find(p=>p.id===NET.opp);return p?p.d:null},oppQ=q=>{const d=oppD();if(!d||d.m!==NET.m)return null;return[d.c,d.p].find(x=>x&&x.q===q)||null};
-function made(p){NET.ask=0;NET.opp=p.id;NET.on='hand';NET.m=[NET.k,p.d.k].sort().join('-');NET.hs=now();Object.assign(NET.D,{s:'play',w:p.id,wk:p.d.k,m:NET.m,rd:0,c:null,p:null});pub()}
+const oppD=()=>{const p=others().find(p=>p.id===NET.opp);return p?p.d:null},oppQ=q=>{let d=oppD();if(!d||d.m!==NET.m)d=NET.last;if(!d||d.m!==NET.m)return null;return[d.c,d.p].find(x=>x&&x.q===q)||null};
+function made(p){NET.ask=0;NET.last=null;NET.gone='';NET.opp=p.id;NET.on='hand';NET.m=[NET.k,p.d.k].sort().join('-');NET.hs=now();Object.assign(NET.D,{s:'play',w:p.id,wk:p.d.k,m:NET.m,rd:0,c:null,p:null});pub()}
 function netTick(){if(!NET.on||!NET.room||!NET.D)return;const id=myId();if(!id)return;const os=others();
  if(NET.on==='seek'){
   const taken=os.find(p=>p.d.s==='play'&&p.d.w===id&&p.d.wk===NET.k);if(taken){made(taken);return}
@@ -944,8 +944,9 @@ function netTick(){if(!NET.on||!NET.room||!NET.D)return;const id=myId();if(!id)r
  if(NET.on==='play'&&G.mode==='over'){asked(d,id);return}
  if(NET.on!=='play')return;
  if(G.mode==='pick'&&G.wait==='pick'){const x=!d;if(x!==!!NET.gap){NET.gap=x;if(x)$('ow').textContent=NET.room.left==='away'?'상대 화면이 꺼졌어요':'상대 연결을 기다리는 중';else pickUI()}}
- if(!d&&now()-NET.seen>20000){netLost('상대가 나갔어요.');return}
- const o=oppQ(G.q);if(d&&d.m!==NET.m){netLost(d.s==='bye'||d.s==='seek'?'상대가 나갔어요.':'상대와 연결이 어긋났어요.');return}
+ if(d&&d.m===NET.m){NET.last=d;NET.gone=''}else if(d||now()-NET.seen>20000)NET.gone=!d||d.s==='bye'||d.s==='seek'?'상대가 나갔어요.':'상대와 연결이 어긋났어요.';
+ if(NET.gone&&(G.mode==='pick'||G.mode==='vs')){netLost(NET.gone);return}
+ const o=oppQ(G.q);
  if(G.wait==='pick'){
   if(o&&!G.hand[1].length){const h=dec(o.hd);if(h){G.hand[1]=h;NET.wait=now();pickUI()}}
   if(o&&o.lk&&!G.ol){G.ol=true;pickUI()}
@@ -965,7 +966,7 @@ function slot(k){SL={k,at:0,pos:[rnd()*8,rnd()*8,rnd()*8],stop:[null,null,null],
 function pull(v){if(!SL||SL.n>2||SL.t<.35)return;const i=SL.n++;SL.stop[i]=v??Math.ceil(SL.pos[i])%8;if(G.pv&&SL.k===0){NET.D.c.sl[G.bout]=SL.stop.slice(0,SL.n);pub()}SL.pos[i]=SL.stop[i];SL.t=0;SFX.stop();quake(.12);$('reels').children[i].classList.add('ok')}
 function slotStep(dt){SL.t+=dt;for(let i=0;i<3;i++){if(SL.stop[i]==null)SL.pos[i]=(SL.pos[i]+dt*(7.5+i*1.2))%8;const r=$('reels').children[i],h=r.clientHeight/3;r.firstElementChild.style.transform=`translateY(${-(SL.pos[i]+7)*h}px)`}
  const tk=SL.pos[2]|0;if(tk!==SL.tk&&SL.n<3){SL.tk=tk;SFX.tick()}
- if(SL.n<3){if(G.pv&&SL.k){const a=oppQ(G.q)?.sl?.[G.bout],v=Array.isArray(a)?a[SL.n]:null;if(Number.isInteger(v)&&v>=0&&v<8&&SL.t>.4)pull(v);else if(SL.t>28)netLost('상대가 응답하지 않아요.')}else if(SL.t>(SL.k?.75+rnd()*.5:3))pull();return}
+ if(SL.n<3){if(G.pv&&SL.k){const a=oppQ(G.q)?.sl?.[G.bout],v=Array.isArray(a)?a[SL.n]:null;if(Number.isInteger(v)&&v>=0&&v<8&&SL.t>.4)pull(v);else if(SL.t>(NET.gone?2:28))netLost(NET.gone||'상대가 응답하지 않아요.')}else if(SL.t>(SL.k?.75+rnd()*.5:3))pull();return}
  SL.end+=dt;if(!SL.res&&SL.end>.35){const s=SL.stop.map(i=>RE[i]),c=G.c[SL.k],cnt=x=>s.filter(y=>y===x).length;let msg,sub;
   if(cnt('7')===3){c.t='P';c.s=5;c.w=2;msg='초대박 777!';sub='무엇이든 이긴다. 데미지 90!'}
   else{const tp=TY.find(t=>cnt(t)+cnt('7')>=3&&cnt(t)>0);if(tp){c.t=tp;c.s=5;c.w=1;msg=`${nm(tp,SL.k)} 잭팟!`;sub='무엇이든 이긴다. 데미지 70!'}
@@ -1068,7 +1069,7 @@ function comicStep(rdt){const Z=G.scene;Z.t+=rdt;Z.left-=rdt;if(Z.left<=0){Z.i++
 let ti=0,tt=0;const TL=()=>[...HEROES,...FOES].map(h=>h.cuts&&h.cuts.dunk).filter(Boolean);
 function titleArt(){const L=TL(),c=L[ti++%L.length];tt=5;paint(`<div class="pn full slide"><img src="${c[0]}" alt="" style="object-position:${c[1]}"></div>`,'ttl')}
 function faceArt(t,sad){paint(`<div class="pn tb ${sad?'gloom':''} solo" style="${tm(t)}">${fc(t)}</div>`,'ttl')}
-function hideUI(){$('qte').hidden=$('tly').hidden=$('vs').hidden=$('rw').hidden=true;hideCut();$('cm').hidden=true;$('shout').style.visibility='';$('art').hidden=true;document.querySelectorAll('.sw').forEach(e=>e.hidden=true);$('cv').classList.remove('soft');UI.forEach(i=>$(i).hidden=true);$('hud').style.visibility=G.demo?'hidden':'';$('tools').hidden=false;hud()}
+function hideUI(){$('qte').hidden=$('tly').hidden=$('vs').hidden=$('rw').hidden=true;hideCut();$('cm').hidden=true;$('shout').style.visibility='';$('shout').classList.remove('on');$('lines').classList.remove('on','inv');$('art').hidden=true;document.querySelectorAll('.sw').forEach(e=>e.hidden=true);$('cv').classList.remove('soft');UI.forEach(i=>$(i).hidden=true);$('hud').style.visibility=G.demo?'hidden':'';$('tools').hidden=false;hud()}
 
 /* ───────── 메뉴·입력 ───────── */
 const touch=matchMedia('(pointer:coarse)').matches;let act=()=>{},best=0;try{best=+localStorage.getItem('duel-best')||0}catch(e){}
@@ -1091,7 +1092,7 @@ function reward(n){hideUI();G.mode='reward';want();$('hud').style.visibility='hi
  land=()=>{if(done||!ok())return;done=1;lit(w);const k=B[w].dataset.k;G.up=k==='hp'?{...u,hp:hu}:bump(u,k)[0];$('rw').classList.add('won');$('rw').querySelector('h2').textContent=B[w].querySelector('b').textContent+'!';SFX.jackpot();flash(.6);setTimeout(go,1900)},
  step=()=>{if(done||!ok())return;lit(i%3);SFX.tick();if(i++>=N)land();else setTimeout(step,60+(i/N)**3*260)};
  G.rtap=()=>done?go():land();$('rw').onclick=()=>G.rtap();setTimeout(step,250)}
-function start(lv,first=0){if(!lv||G.pv)G.up=UP0();if(!G.pv)leave();G.lv=lv||(G.pv?0:window.LV0|0);G.demo=false;G.scene=null;document.body.classList.remove('cine');audio();G.score=[0,0];G.rr=[0,0];G.streak=[0,0];G.q=1;G.dry=0;G.first=first;G.hot=false;themeOff(.4);dress();document.activeElement?.blur();want();versus()}
+function start(lv,first=0){if(!lv||G.pv)G.up=UP0();if(!G.pv)leave();G.lv=lv||(G.pv?0:window.LV0|0);G.demo=false;G.scene=null;SL=WH=null;G.z=G.oz=0;duck(false);document.body.classList.remove('cine');audio();G.score=[0,0];G.rr=[0,0];G.streak=[0,0];G.q=1;G.dry=0;G.first=first;G.hot=false;themeOff(.4);dress();document.activeElement?.blur();want();versus()}
 new Image().src='hoop.webp';function pickHero(re){const dr=re===1;if(!dr)leave();audio();themeOff();G.demo=false;G.scene=null;document.body.classList.remove('cine');G.mode='hero';G.off=0;G.st=0;cut=true;hideUI();$('hud').style.visibility='hidden';$('heroes').hidden=false;$('hg').textContent=dr?'이 선수로 준비!':'AI와 대결';$('hm').textContent=dr?'나가기':NET.code?'친구와 대결':'사람과 대결';$('hh').textContent=dr?'상대를 찾았어요! 선수를 고르세요':'선수를 고르세요';music('pick');showHero(G.hero)}
 function showHero(i,quiet){if(NET.on==='draft'&&NET.D.rd&&!quiet)return;G.hero=(i+HEROES.length)%HEROES.length;const h=hero();wear(me.o,{...h,bn:myName()});me.sc=h.sc;Object.assign(me,{x:0,y:0,z:7.4,f:0,spin:0,lean:0,spd:0,pose:'finger'});op.o.g.position.set(0,-50,0);if(quiet){portrait('art',0);$('cv').classList.toggle('soft',!!h.art);me.o.g.visible=ballM.visible=!h.art;return}SFX.flip();want();theme(0);$('nmi').placeholder=h.n;
  portrait('art',0);$('cv').classList.toggle('soft',!!h.art);me.o.g.visible=ballM.visible=!h.art;$('art').classList.remove('in');void $('art').offsetWidth;$('art').classList.add('in');
@@ -1132,7 +1133,7 @@ function tick(dt){let sd=dt;
  else if(G.mode==='reveal'){G.t+=dt;P.forEach(p=>setPose(p,dt));hold();revealStep(dt)}
  if(G.scene&&(G.mode==='scene'||G.demo))sd=sceneStep(dt);
  if((G.mode==='pick'||G.mode==='reveal')&&weak(0)&&(G.hb=(G.hb||0)+dt)>1.15){G.hb=0;SFX.heart()}
- if(G.mode==='tally'&&(G.tt+=dt)>(hp(0)&&hp(1)?G.qe?1.8:1.4:2.2))tallyEnd();if(G.mode==='sync'){bouted();if(G.mode==='sync'&&now()-G.sy>25000)netLost('상대가 응답하지 않아요.')}
+ if(G.mode==='tally'&&(G.tt+=dt)>(hp(0)&&hp(1)?G.qe?1.8:1.4:2.2))tallyEnd();if(G.mode==='sync'){bouted();if(G.mode==='sync'&&now()-G.sy>(NET.gone?1200:25000))netLost(NET.gone||'상대가 응답하지 않아요.')}
  if(G.mode!=='pause'&&!G.nd)draw(G.scene?max(sd,dt*.12):dt)}
 function hold(){const a=P[G.off];[B.x,B.y,B.z]=G.mode==='over'&&a.pose!=='hold'?[1.6,.135,7]:(()=>{const l=handPos(a,'al'),r=handPos(a,'ar');return[(l[0]+r[0])/2+sin(a.f)*.05,(l[1]+r[1])/2-.05,(l[2]+r[2])/2+cos(a.f)*.05]})()}
 function frame(t){if(!live)return;requestAnimationFrame(frame);const dt=min(.05,(t-last)/1000||0);last=t;tick(dt)}
